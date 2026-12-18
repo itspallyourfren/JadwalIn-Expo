@@ -20,6 +20,9 @@ const GameplayScreen = lazy(() =>
 const ExpoResultScreen = lazy(() =>
   import('./screens/ExpoResultScreen').then((m) => ({ default: m.ExpoResultScreen }))
 )
+const StoryDialoguePlayer = lazy(() =>
+  import('./components/StoryDialoguePlayer').then((m) => ({ default: m.StoryDialoguePlayer }))
+)
 
 const screenTransitionVariants: Variants = {
   initial: { opacity: 0 },
@@ -110,6 +113,7 @@ export function App() {
       void import('./screens/CharacterBriefingScreen')
       void import('./screens/GameplayScreen')
       void import('./screens/ExpoResultScreen')
+      void import('./components/StoryDialoguePlayer')
     }
     const timer = window.setTimeout(prefetch, 600)
     return () => window.clearTimeout(timer)
@@ -151,6 +155,13 @@ export function App() {
     if (briefingCharId) return 'char_briefing'
     if (isCharSelect) return 'char_select'
     if (!currentRun) return 'expo_home'
+    if (
+      (currentRun.gameState === 'STATE_SEMESTER_INIT' ||
+        currentRun.gameState === 'STATE_FINALE_CLIMAX') &&
+      currentRun.activeStoryId
+    ) {
+      return 'story_scene'
+    }
     if (currentRun.gameState === 'STATE_RUN_COMPLETE' || currentRun.gameState === 'STATE_GAME_OVER') {
       return 'expo_result'
     }
@@ -158,7 +169,11 @@ export function App() {
   })()
 
   const audioScreen: 'menu' | 'game' | 'ending' =
-    screenKey === 'gameplay' ? 'game' : screenKey === 'expo_result' ? 'ending' : 'menu'
+    screenKey === 'gameplay' || screenKey === 'story_scene'
+      ? 'game'
+      : screenKey === 'expo_result'
+      ? 'ending'
+      : 'menu'
 
   return (
     <MotionConfig reducedMotion={reducedMotion ? 'always' : 'never'}>
@@ -209,6 +224,26 @@ export function App() {
                     characterId={briefingCharId}
                     onBack={handleOpenCharSelect}
                     onConfirmStart={handleConfirmStartBriefing}
+                  />
+                </motion.div>
+              )}
+
+              {screenKey === 'story_scene' && currentRun?.activeStoryId && (
+                <motion.div
+                  key={`story_${currentRun.activeStoryId}`}
+                  variants={screenTransitionVariants}
+                  initial="initial"
+                  animate="animate"
+                  exit="exit"
+                  className="w-full h-full absolute inset-0 overflow-hidden"
+                >
+                  <StoryDialoguePlayer
+                    key={currentRun.activeStoryId}
+                    storyId={currentRun.activeStoryId}
+                    characterId={currentRun.characterId}
+                    allowFastSkipPreference={false}
+                    onComplete={() => useGameStore.getState().dismissStoryAction()}
+                    onSkipScene={() => useGameStore.getState().dismissStoryAction()}
                   />
                 </motion.div>
               )}

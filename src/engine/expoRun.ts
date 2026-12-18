@@ -1,5 +1,6 @@
 // src/engine/expoRun.ts — Pure deterministic logic for Jadwal-In! Expo Version
 import {
+  EXPO_CHARACTER_UI_OVERRIDES,
   EXPO_MAX_CYCLES,
   EXPO_SCRIPTS,
   EXPO_TASKS_BY_CHARACTER,
@@ -30,6 +31,7 @@ export const createExpoRunState = (rawCharacterId: CharacterId): ActiveRunState 
   const characterId = resolveExpoCharacterId(rawCharacterId)
   const script = EXPO_SCRIPTS[characterId]
   const taskTemplates = EXPO_TASKS_BY_CHARACTER[characterId]
+  const uiOverride = EXPO_CHARACTER_UI_OVERRIDES[characterId]
 
   const activeTasks: TaskRunState[] = taskTemplates.map((tpl) => ({
     id: tpl.id,
@@ -60,7 +62,8 @@ export const createExpoRunState = (rawCharacterId: CharacterId): ActiveRunState 
   return {
     seed: 2026,
     rngState: 2026,
-    gameState: 'STATE_ACTION_SELECT',
+    gameState: 'STATE_SEMESTER_INIT',
+    activeStoryId: uiOverride.prologueStoryId,
     characterId,
     cycle: 1,
     phase: 'Pagi',

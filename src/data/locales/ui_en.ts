@@ -935,7 +935,7 @@ export const UI_EN = {
       step4Desc: "Ready with your pick? Press here to execute the action. Have fun!",
     },
     result: {
-      eyebrow: "DEMO COMPLETE · EXPO VERSION",
+      eyebrow: "DEMO COMPLETE · ENDING 2 (GRADUATED)",
       scoreLabel: "Demo Score",
       tasksLabel: "Tasks Done",
       techniquesTitle: "Techniques You Tried",

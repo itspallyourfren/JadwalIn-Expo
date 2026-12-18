@@ -8,6 +8,44 @@ export const EXPO_MAX_CYCLES = 2 // 2 hari × 4 babak = 8 babak (~2–3 menit)
 export const EXPO_TOTAL_PHASES = EXPO_MAX_CYCLES * 4
 export const EXPO_MAIN_GAME_URL = 'https://jadwalin.xyz'
 export const EXPO_QR_ASSET_PATH = '/assets/expo/qr-jadwalin.svg'
+export const EXPO_ENDING_STORY_ID = 'STR_END_02_UNIV'
+export const EXPO_SKS_PER_CHAR = 6
+
+export type ExpoCharacterUiOverride = {
+  sks: number
+  prologueStoryId: string
+  positiveId: string
+  positiveEn: string
+  negativeId: string
+  negativeEn: string
+}
+
+export const EXPO_CHARACTER_UI_OVERRIDES: Record<ExpoCharacterId, ExpoCharacterUiOverride> = {
+  'CHR-01': {
+    sks: EXPO_SKS_PER_CHAR,
+    prologueStoryId: 'STR_PRO_01',
+    positiveId: 'Istirahat Nongkrong memberi +2 Joy ekstra dan muncul 2× lebih sering.',
+    positiveEn: 'Nongkrong rest grants +2 extra Joy and appears 2× more often.',
+    negativeId: 'Kartu belajar yang dimainkan di babak Malam butuh +1 Energi ekstra.',
+    negativeEn: 'Study cards played at Night cost +1 extra Energy.',
+  },
+  'CHR-02': {
+    sks: EXPO_SKS_PER_CHAR,
+    prologueStoryId: 'STR_PRO_02',
+    positiveId: 'Perolehan Progres & Pemahaman saat belajar di babak Malam meningkat +50%.',
+    positiveEn: 'Progress & Understanding gained from studying at Night increases by +50%.',
+    negativeId: 'Pemulihan Energi dari istirahat di babak Pagi berkurang 50%.',
+    negativeEn: 'Energy recovery from resting in the Morning is reduced by 50%.',
+  },
+  'CHR-07': {
+    sks: EXPO_SKS_PER_CHAR,
+    prologueStoryId: 'STR_PRO_07_A',
+    positiveId: 'Energi berlebih disimpan jadi cadangan, dan Stres tinggi bisa diubah menjadi dorongan belajar.',
+    positiveEn: 'Overflow Energy banks into reserve, and high Stress converts into study momentum.',
+    negativeId: 'Jika tekanan menumpuk terlalu berat, Bhumi rentan kelelahan mendadak dan cadangan Energi terkuras.',
+    negativeEn: 'If pressure piles too high, Bhumi can crash and lose his banked Energy reserve.',
+  },
+}
 
 export type ExpoTaskTemplate = {
   id: TaskId

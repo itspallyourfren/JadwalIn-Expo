@@ -935,7 +935,7 @@ export const UI_ID = {
       step4Desc: "Sudah pilih kartu? Tekan tombol ini untuk mengeksekusinya. Selamat mencoba!",
     },
     result: {
-      eyebrow: "DEMO SELESAI · EXPO VERSION",
+      eyebrow: "DEMO SELESAI · ENDING 2 (LULUS KULIAH)",
       scoreLabel: "Skor Demo",
       tasksLabel: "Tugas Tuntas",
       techniquesTitle: "Teknik yang Sempat Kamu Coba",

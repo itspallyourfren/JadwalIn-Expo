@@ -19,7 +19,7 @@ const Paperclip: React.FC<{ className?: string; color?: string }> = ({ className
 );
 
 import { CHARACTER_THEMES, CHARACTER_BRIEFINGS } from '../data/characterBriefingData';
-import { EXPO_MAIN_GAME_URL, isExpoCharacterId } from '../data/expoConfig';
+import { EXPO_CHARACTER_UI_OVERRIDES, EXPO_MAIN_GAME_URL, isExpoCharacterId, type ExpoCharacterId } from '../data/expoConfig';
 
 interface CharacterSelectScreenProps {
   onProceedToBriefing: (charId: CharacterId) => void;
@@ -64,6 +64,8 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
 
   const current = characters[selectedIdx] ?? characters[0];
   const isCurrentExpoLocked = !isExpoCharacterId(current.id) || Boolean(current.isComingSoon);
+  const currentExpoOverride = isExpoCharacterId(current.id) ? EXPO_CHARACTER_UI_OVERRIDES[current.id as ExpoCharacterId] : undefined;
+  const currentDisplaySks = currentExpoOverride ? currentExpoOverride.sks : current.totalSks;
   const localizedCurrent = localizeCharacter(current, locale);
   const rawBrief = CHARACTER_BRIEFINGS[current.id];
   const currentBrief = rawBrief ? localizeBriefing(rawBrief, locale) : undefined;
@@ -206,22 +208,32 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                       className={`absolute inset-0 rounded-2xl -z-10 transition-all duration-200 ${
                         isSelected
                           ? 'translate-x-2.5 translate-y-2.5 shadow-md'
+                          : isExpoLocked
+                          ? 'bg-[#B8B2A8] translate-x-1 translate-y-1'
                           : 'bg-[#D4C3A3] translate-x-1 translate-y-1 group-hover:translate-x-1.5 group-hover:translate-y-1.5 group-hover:bg-[#CBB59D]'
                       }`}
-                      style={isSelected ? { backgroundColor: theme.primary } : undefined}
+                      style={isSelected ? { backgroundColor: isExpoLocked ? '#78716C' : theme.primary } : undefined}
                     />
-                    {isSelected && <Paperclip className="absolute -top-5 left-3 z-40" color={theme.primary} />}
+                    {isSelected && <Paperclip className="absolute -top-5 left-3 z-40" color={isExpoLocked ? '#78716C' : theme.primary} />}
                     <div
                       className={`relative h-[280px] w-full rounded-2xl flex flex-col justify-between transition-all duration-200 ${
-                        isSelected ? 'border-[3px] bg-white shadow-xl' : 'border-2 border-[#D4C3A3] bg-[#F5EFE6] hover:border-[#8C6D53] hover:shadow-md'
+                        isExpoLocked
+                          ? isSelected
+                            ? 'border-[3px] border-[#78716C] bg-[#EAE6DF] shadow-xl'
+                            : 'border-2 border-[#C2BBB0] bg-[#EAE6DF] hover:border-[#78716C] hover:shadow-md'
+                          : isSelected
+                          ? 'border-[3px] bg-white shadow-xl'
+                          : 'border-2 border-[#D4C3A3] bg-[#F5EFE6] hover:border-[#8C6D53] hover:shadow-md'
                       }`}
-                      style={isSelected ? { borderColor: theme.primary } : undefined}
+                      style={isSelected && !isExpoLocked ? { borderColor: theme.primary } : undefined}
                     >
-                      <div className={`absolute inset-x-0 top-0 bottom-[62px] rounded-t-[13px] overflow-hidden transition-colors ${isSelected ? 'bg-white' : theme.photoBg}`} />
+                      <div className={`absolute inset-x-0 top-0 bottom-[62px] rounded-t-[13px] overflow-hidden transition-colors ${isExpoLocked ? 'bg-[#DCD8D0]' : isSelected ? 'bg-white' : theme.photoBg}`} />
                       <div className="absolute top-2.5 left-2.5 right-2.5 z-20 flex items-center justify-between pointer-events-none">
                         <span
                           className={`text-xs font-black px-2 py-0.5 rounded border tracking-wider uppercase shadow-2xs ${
-                            isRegularMode
+                            isExpoLocked
+                              ? 'bg-[#D6D2CA] border-[#B2ACA2] text-[#57534E]'
+                              : isRegularMode
                               ? 'bg-[#DCFCE7] border-[#4ADE80] text-[#166534]'
                               : 'bg-[#FEF3C7] border-[#F59E0B] text-[#92400E]'
                           }`}
@@ -231,12 +243,12 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                             : t('characterSelect.modeExpert', undefined, locale)}
                         </span>
                         {isSelected ? (
-                          <span className="text-white px-2 py-0.5 text-xs font-black tracking-widest uppercase rounded rotate-[-2deg] shadow-xs flex items-center gap-1 border border-white/60" style={{ backgroundColor: theme.primary }}>
+                          <span className="text-white px-2 py-0.5 text-xs font-black tracking-widest uppercase rounded rotate-[-2deg] shadow-xs flex items-center gap-1 border border-white/60" style={{ backgroundColor: isExpoLocked ? '#57534E' : theme.primary }}>
                             {isExpoLocked ? <Lock size={12} /> : <span>★</span>}
                             <span>{isExpoLocked ? t('characterSelect.lockedBadge', undefined, locale) : t('characterSelect.selectedBadge', undefined, locale)}</span>
                           </span>
                         ) : (
-                          <span className={`text-xs font-black px-2 py-0.5 rounded border flex items-center gap-1 ${isExpoLocked ? 'border-[#CBB59D] bg-[#FAF6EE] text-[#7A583A]' : `border-[#CBB59D]/60 ${theme.badgeBg} ${theme.badgeText}`}`}>
+                          <span className={`text-xs font-black px-2 py-0.5 rounded border flex items-center gap-1 ${isExpoLocked ? 'border-[#B2ACA2] bg-[#E5E2DC] text-[#57534E]' : `border-[#CBB59D]/60 ${theme.badgeBg} ${theme.badgeText}`}`}>
                             {isExpoLocked && <Lock size={11} />}
                             <span>{c.mbti}</span>
                           </span>
@@ -245,8 +257,8 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
 
                       {isExpoLocked && (
                         <div className="absolute bottom-[68px] right-2 z-30 pointer-events-none">
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#3D2614] text-[#FAF6EE] border border-[#D4C3A3] text-xs font-black uppercase tracking-wider whitespace-nowrap shadow-sm">
-                            <Lock size={11} className="text-[#F0E714]" />
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#44403C] text-[#FAF6EE] border border-[#A8A29E] text-xs font-black uppercase tracking-wider whitespace-nowrap shadow-sm">
+                            <Lock size={11} className="text-[#E7E5E4]" />
                             <span>{t('expo.charSelect.fullVersionBadge', undefined, locale)}</span>
                           </span>
                         </div>
@@ -258,7 +270,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                           alt={localizedC.name}
                           decoding="async"
                           className={`h-[248px] w-auto max-w-none object-contain pointer-events-none transition-transform duration-200 ${
-                            isExpoLocked ? 'grayscale-[40%] opacity-80' : ''
+                            isExpoLocked ? 'grayscale contrast-90 opacity-70' : ''
                           } ${
                             isSelected ? 'scale-108 -translate-y-1.5 drop-shadow-[0_8px_16px_rgba(0,0,0,0.25)]' : 'group-hover:scale-105 group-hover:-translate-y-1 drop-shadow-[0_4px_8px_rgba(0,0,0,0.15)]'
                           }`}
@@ -267,15 +279,23 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                       <div className="flex-1" />
                       <div
                         className={`relative z-30 px-3.5 py-2.5 rounded-b-[13px] border-t transition-all ${
-                          isSelected ? 'bg-[#2B1810] border-t-2' : 'bg-[#FAF6EE] group-hover:bg-[#F5EFE6] border-[#D4C3A3]'
+                          isExpoLocked
+                            ? isSelected
+                              ? 'bg-[#44403C] border-t-2 border-t-[#78716C]'
+                              : 'bg-[#E5E2DC] border-[#C2BBB0]'
+                            : isSelected
+                            ? 'bg-[#2B1810] border-t-2'
+                            : 'bg-[#FAF6EE] group-hover:bg-[#F5EFE6] border-[#D4C3A3]'
                         }`}
-                        style={isSelected ? { borderTopColor: theme.primary } : undefined}
+                        style={isSelected && !isExpoLocked ? { borderTopColor: theme.primary } : undefined}
                       >
                         <div className="flex items-center justify-between">
-                          <h4 className={`text-base font-black truncate ${isSelected ? 'text-[#FAF6EE]' : 'text-[#3D2614]'}`}>{localizedC.name}</h4>
-                          <span className={`text-xs font-black px-2 py-0.5 rounded ${isSelected ? 'bg-white/20 text-white' : 'bg-[#EADBCE] text-[#5C3D28]'}`}>{t('common.totalSks', { sks: c.totalSks }, locale)}</span>
+                          <h4 className={`text-base font-black truncate ${isSelected ? 'text-[#FAF6EE]' : isExpoLocked ? 'text-[#44403C]' : 'text-[#3D2614]'}`}>{localizedC.name}</h4>
+                          <span className={`text-xs font-black px-2 py-0.5 rounded ${isSelected ? 'bg-white/20 text-white' : isExpoLocked ? 'bg-[#D6D2CA] text-[#57534E]' : 'bg-[#EADBCE] text-[#5C3D28]'}`}>
+                            {t('common.totalSks', { sks: isExpoCharacterId(c.id) ? EXPO_CHARACTER_UI_OVERRIDES[c.id as ExpoCharacterId].sks : c.totalSks }, locale)}
+                          </span>
                         </div>
-                        <p className={`text-xs font-bold truncate mt-0.5 ${isSelected ? 'text-[#D4C3A3]' : 'text-[#7A583A]'}`}>
+                        <p className={`text-xs font-bold truncate mt-0.5 ${isSelected ? 'text-[#D6D3D1]' : isExpoLocked ? 'text-[#78716C]' : 'text-[#7A583A]'}`}>
                           {localizedC.traitName} · {localizedC.major}
                         </p>
                       </div>
@@ -300,7 +320,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.18, ease: 'easeOut' }}
-                className="h-[880px] max-h-[95%] w-auto aspect-square object-contain drop-shadow-[0_12px_24px_rgba(0,0,0,0.2)]"
+                className={`h-[880px] max-h-[95%] w-auto aspect-square object-contain drop-shadow-[0_12px_24px_rgba(0,0,0,0.2)] transition-all ${isCurrentExpoLocked ? 'grayscale opacity-75' : ''}`}
               />
             </AnimatePresence>
           </div>
@@ -322,9 +342,37 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
 
                 <div className="space-y-2.5 text-xs leading-relaxed max-h-[520px] overflow-y-auto pr-1">
                   {[
-                    { title: t('characterSelect.positiveTrait', undefined, locale), icon: Check, desc: currentBrief?.laymanSkill?.coreMechanicDesc ?? currentBrief?.laymanSkill?.summary ?? localizedCurrent.positiveTrait, bg: 'bg-[#F0FDF4]', border: 'border-[#86EFAC]', titleCol: 'text-[#166534]', textCol: 'text-[#14532D]' },
-                    { title: t('characterSelect.negativeTrait', undefined, locale), icon: ShieldAlert, desc: currentBrief?.laymanSkill?.challengeDesc ?? localizedCurrent.negativeTrait, bg: 'bg-[#FEF2F2]', border: 'border-[#FECACA]', titleCol: 'text-[#991B1B]', textCol: 'text-[#7F1D1D]' },
-                    { title: t('characterSelect.finalProjectReq', undefined, locale), icon: Award, desc: t('expo.charSelect.missionNote', undefined, locale), bg: 'bg-[#FFFBEB]', border: 'border-[#FDE68A]', titleCol: 'text-[#92400E]', textCol: 'text-[#78350F]' },
+                    {
+                      title: t('characterSelect.positiveTrait', undefined, locale),
+                      icon: Check,
+                      desc: currentExpoOverride
+                        ? (locale === 'en' ? currentExpoOverride.positiveEn : currentExpoOverride.positiveId)
+                        : (currentBrief?.laymanSkill?.summary ?? currentBrief?.laymanSkill?.coreMechanicDesc ?? localizedCurrent.positiveTrait),
+                      bg: 'bg-[#F0FDF4]',
+                      border: 'border-[#86EFAC]',
+                      titleCol: 'text-[#166534]',
+                      textCol: 'text-[#14532D]',
+                    },
+                    {
+                      title: t('characterSelect.negativeTrait', undefined, locale),
+                      icon: ShieldAlert,
+                      desc: currentExpoOverride
+                        ? (locale === 'en' ? currentExpoOverride.negativeEn : currentExpoOverride.negativeId)
+                        : (currentBrief?.laymanSkill?.challengeDesc ?? localizedCurrent.negativeTrait),
+                      bg: 'bg-[#FEF2F2]',
+                      border: 'border-[#FECACA]',
+                      titleCol: 'text-[#991B1B]',
+                      textCol: 'text-[#7F1D1D]',
+                    },
+                    {
+                      title: t('characterSelect.finalProjectReq', undefined, locale),
+                      icon: Award,
+                      desc: t('expo.charSelect.missionNote', undefined, locale),
+                      bg: 'bg-[#FFFBEB]',
+                      border: 'border-[#FDE68A]',
+                      titleCol: 'text-[#92400E]',
+                      textCol: 'text-[#78350F]',
+                    },
                   ].map((tr) => (
                     <div key={tr.title} className={`p-2.5 ${tr.bg} border ${tr.border} rounded-xl`}>
                       <div className={`flex items-center gap-1.5 ${tr.titleCol} font-black text-xs uppercase tracking-wider mb-0.5`}><tr.icon size={14} className="shrink-0" /><span>{tr.title}</span></div>
@@ -351,7 +399,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                     <div className="flex items-center gap-3">
                       <h3 className="text-3xl font-black text-[#3D2614] tracking-tight">{localizedCurrent.name}</h3>
                       <span className="text-sm font-black text-white px-2.5 py-0.5 rounded shadow-xs" style={{ backgroundColor: currentTheme.primary }}>{current.mbti}</span>
-                      <span className="text-sm font-black text-[#5C3D28] px-2.5 py-0.5 rounded bg-[#EADBCE] border border-[#CBB59D]">{t('common.totalSks', { sks: current.totalSks }, locale)}</span>
+                      <span className="text-sm font-black text-[#5C3D28] px-2.5 py-0.5 rounded bg-[#EADBCE] border border-[#CBB59D]">{t('common.totalSks', { sks: currentDisplaySks }, locale)}</span>
                     </div>
                     <p className="text-sm font-bold tracking-wide mt-1" style={{ color: currentTheme.primary }}>{localizedCurrent.faculty} &mdash; {localizedCurrent.major}</p>
                   </motion.div>
@@ -439,7 +487,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                     <span className="text-xs font-black px-2.5 py-0.5 rounded bg-white text-[#5C3D28] border border-[#D4C3A3]">{current.mbti}</span>
                   </div>
                   <p className="text-sm font-bold text-[#7A583A] truncate mt-0.5">{localizedCurrent.faculty} &mdash; {localizedCurrent.major}</p>
-                  <p className="text-sm font-black text-[#3D2614] mt-1">{t('common.academicBurden', { sks: current.totalSks }, locale)}</p>
+                  <p className="text-sm font-black text-[#3D2614] mt-1">{t('common.academicBurden', { sks: currentDisplaySks }, locale)}</p>
                 </div>
               </div>
               <p className="text-sm font-semibold text-[#5C3D28] leading-relaxed">

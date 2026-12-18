@@ -11,6 +11,7 @@ import {
 } from '../data/expoConfig'
 import { getCharacterAsset } from '../data/assetMap'
 import { resolveCardTemplateAndArt } from '../prototype/card_lab/figmaCardResolver'
+import { getStorySceneLines } from './story'
 import {
   createExpoRunState,
   drawFromExpoQueue,
@@ -86,6 +87,10 @@ describe('Expo Run Engine & Configuration', () => {
   it('triggers 1 event after Day 1 Siang, 1 fallacy at Day 1 Malam, and ends cleanly after Day 2 Malam', () => {
     const store = useGameStore.getState()
     store.initRun('CHR-01')
+    expect(useGameStore.getState().currentRun?.gameState).toBe('STATE_SEMESTER_INIT')
+    expect(useGameStore.getState().currentRun?.activeStoryId).toBe('STR_PRO_01')
+    store.dismissStoryAction()
+    expect(useGameStore.getState().currentRun?.gameState).toBe('STATE_ACTION_SELECT')
     expect(useGameStore.getState().currentRun?.cycle).toBe(1)
     expect(useGameStore.getState().currentRun?.phase).toBe('Pagi')
 
@@ -109,18 +114,24 @@ describe('Expo Run Engine & Configuration', () => {
     expect(run.hand).toContain('FAL_03')
     expect(run.expoSeenFallacyId).toBe('FAL_03')
 
-    // Advance through remaining phases (Day 2 Pagi -> Malam -> Complete)
+    // Advance through remaining phases (Day 2 Pagi -> Malam -> Ending 2 VN -> Complete)
     for (let i = 0; i < 5; i += 1) {
       useGameStore.getState().advancePhase(false, false, false)
     }
+    run = useGameStore.getState().currentRun!
+    expect(run.gameState).toBe('STATE_FINALE_CLIMAX')
+    expect(run.activeStoryId).toBe('STR_END_02_UNIV')
+    expect(run.finalEndingId).toBe('END_02')
+    useGameStore.getState().dismissStoryAction()
     run = useGameStore.getState().currentRun!
     expect(run.gameState).toBe('STATE_RUN_COMPLETE')
     expect(run.cycle).toBe(EXPO_MAX_CYCLES)
     expect(shouldEndExpoRun({ ...run, cycle: 3 })).toBe(true)
   })
 
-  it('offers 1 curated draft on turning in Task 1 and finishes immediately on Task 2', () => {
+  it('offers 1 curated draft on turning in Task 1 and triggers Ending 2 VN on Task 2', () => {
     useGameStore.getState().initRun('CHR-02')
+    useGameStore.getState().dismissStoryAction()
     const run = useGameStore.getState().currentRun!
     const t1 = run.activeTasks[0]
     const t2 = run.activeTasks[1]
@@ -145,8 +156,13 @@ describe('Expo Run Engine & Configuration', () => {
 
     useGameStore.getState().turnInTask(t2.id)
     const afterT2 = useGameStore.getState().currentRun!
-    expect(afterT2.gameState).toBe('STATE_RUN_COMPLETE')
-    expect(afterT2.finalScore).toBeGreaterThanOrEqual(800)
+    expect(afterT2.gameState).toBe('STATE_FINALE_CLIMAX')
+    expect(afterT2.activeStoryId).toBe('STR_END_02_UNIV')
+    expect(afterT2.finalEndingId).toBe('END_02')
+    useGameStore.getState().dismissStoryAction()
+    const completed = useGameStore.getState().currentRun!
+    expect(completed.gameState).toBe('STATE_RUN_COMPLETE')
+    expect(completed.finalScore).toBeGreaterThanOrEqual(800)
   })
 
   it('evaluates 3 friendly booth predicates correctly', () => {
@@ -204,6 +220,11 @@ describe('Expo Run Engine & Configuration', () => {
     }
 
     checkAsset(EXPO_QR_ASSET_PATH)
+    checkAsset('/assets/ending/end_02.webp')
+    expect(getStorySceneLines('STR_PRO_01', 'id').length).toBeGreaterThan(0)
+    expect(getStorySceneLines('STR_PRO_02', 'id').length).toBeGreaterThan(0)
+    expect(getStorySceneLines('STR_PRO_07_A', 'id').length).toBeGreaterThan(0)
+    expect(getStorySceneLines('STR_END_02_UNIV', 'id').length).toBeGreaterThan(0)
     for (const slide of EXPO_GALLERY_SLIDES) {
       checkAsset(slide.image)
     }

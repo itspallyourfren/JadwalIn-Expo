@@ -1,0 +1,141 @@
+{
+  "speakers": {
+    "Narator": "Narrator",
+    "Raden": "Raden",
+    "Nirmala": "Nirmala",
+    "Celyn": "Celyn",
+    "Fabian": "Fabian",
+    "Divan": "Divan",
+    "Sheva": "Sheva",
+    "Bhumi": "Bhumi",
+    "Mahika": "Mahika",
+    "Rendra": "Rendra",
+    "Rasheed": "Rasheed",
+    "Nindya": "Nindya",
+    "Pia": "Pia",
+    "Dimas (Teman)": "Dimas (Friend)",
+    "Sarah (Teman)": "Sarah (Friend)",
+    "Maya (Teman)": "Maya (Friend)",
+    "Rian (Teman)": "Rian (Friend)",
+    "Budi (Teman)": "Budi (Friend)",
+    "Rangga (Adik)": "Rangga (Little Brother)",
+    "Dosen Pembimbing": "Thesis Advisor",
+    "Dosen Wali": "Academic Advisor",
+    "Dosen Pengampu": "Course Lecturer",
+    "Dosen Penguji": "Examining Professor",
+    "Dekan Fakultas": "Faculty Dean",
+    "Rektor Universitas": "University Rector",
+    "Wakil Dekan Akademik": "Vice Dean of Academics",
+    "Kepala Program Studi": "Head of Department",
+    "Konselor Kampus": "Campus Counselor",
+    "Staf Administrasi": "Academic Affairs Staff",
+    "Staf Akademik": "Academic Registrar",
+    "Teman Studio": "Studio Classmate",
+    "Teman Lab": "Lab Partner",
+    "Asisten Lab": "Lab Assistant",
+    "Teman Praktikum": "Practicum Peer",
+    "Narasi Penutup": "Closing Narrative",
+    "Ayah Raden": "Raden's Father",
+    "Ibu Raden": "Raden's Mother",
+    "Dokter Jaga": "Attending Physician",
+    "Seruni": "Seruni",
+    "Senja": "Senja",
+    "Karsa": "Karsa",
+    "Mahasiswa Sekelas": "Classmate",
+    "Dosen Sinematografi": "Cinematography Lecturer",
+    "Teman Kelas": "Classmate",
+    "Teman Sekelas": "Classmate",
+    "Mahasiswa Lain": "Fellow Student"
+  },
+  "scenes": {
+    "STR_PRO_01": [
+      {
+        "speaker": "Narrator",
+        "text": "A vibrant morning in the courtyard of the Faculty of Communication. Students bustle about welcoming the first day of the new semester."
+      },
+      {
+        "speaker": "Raden",
+        "text": "I've synced all my class schedules and meeting agendas. Absolutely no assignments piling up to the deadline this semester, or I'll lose my mind."
+      },
+      {
+        "speaker": "Dimas (Friend)",
+        "text": "Take it easy, Den! It's barely week one and you're already stressed like you're defending a thesis."
+      },
+      {
+        "speaker": "Raden",
+        "text": "Better prepared than scrambling later, Dim. Mom and Dad are counting on me to graduate smoothly."
+      }
+    ],
+    "STR_PRO_02": [
+      {
+        "speaker": "Narrator",
+        "text": "The corridors of the Faculty of Cultural Sciences feel peaceful and serene. Nirmala walks quietly while reading a collection of short stories."
+      },
+      {
+        "speaker": "Nirmala",
+        "text": "My mind is always foggy in the morning... Usually my writing ideas only flow freely once the dorm goes quiet late at night."
+      },
+      {
+        "speaker": "Sarah (Friend)",
+        "text": "Nir, have you checked the Poetry Analysis syllabus? The professor asked for our first analysis draft to be submitted next week!"
+      },
+      {
+        "speaker": "Nirmala",
+        "text": "Take it easy, Sarah. I'll brew some warm tea tonight and draft the outline once the boarding house is quiet."
+      }
+    ],
+    "STR_PRO_07_A": [
+      {
+        "speaker": "Narrator",
+        "text": "A gentle breeze slips through the ancient banyan tree outside the Psychology Department. Bhumi methodically arranges his counseling observation binders."
+      },
+      {
+        "speaker": "Raden",
+        "text": "Bhum! My head is already spinning from committee obligations and it's only day one."
+      },
+      {
+        "speaker": "Bhumi",
+        "text": "Breathe, Den. Take a seat. Panicking on the first day won't shorten the syllabus pages."
+      },
+      {
+        "speaker": "Raden",
+        "text": "You're the only one who knows how to ground my anxiety. How about you? Ready for the semester grind?"
+      },
+      {
+        "speaker": "Bhumi",
+        "text": "I have to be ready. Ever since childhood, I learned not to complain about whatever comes."
+      },
+      {
+        "speaker": "Bhumi",
+        "text": "Thank you. This semester taught me that true growth comes from self-compassion and understanding my limits."
+      },
+      {
+        "speaker": "Raden",
+        "text": "Thank you. This semester taught me that true growth comes from self-compassion and understanding my limits."
+      },
+      {
+        "speaker": "Raden",
+        "text": "Thank you. This semester taught me that true growth comes from self-compassion and understanding my limits."
+      },
+      {
+        "speaker": "Bhumi",
+        "text": "Thank you. This semester taught me that true growth comes from self-compassion and understanding my limits."
+      },
+      {
+        "speaker": "Bhumi",
+        "text": "Thank you. This semester taught me that true growth comes from self-compassion and understanding my limits."
+      }
+    ],
+    "STR_END_02_UNIV": [
+      {
+        "speaker": "Narrator",
+        "text": "The culmination of this semester's journey stood evident before Student. Every choice left an indelible mark on campus memory."
+      },
+      {
+        "speaker": "Faculty Dean",
+        "text": "Thank you. This semester taught me that true growth comes from self-compassion and understanding my limits."
+      }
+    ]
+  },
+  "textFallbacks": {}
+}

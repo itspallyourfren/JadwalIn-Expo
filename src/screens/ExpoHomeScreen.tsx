@@ -10,6 +10,7 @@ import { EXPO_MAIN_GAME_URL } from '../data/expoConfig'
 import { getCharacterAsset } from '../data/assetMap'
 import { useSettingsStore } from '../store/useSettingsStore'
 import { t, preloadLocaleBundle, setActiveLocale } from '../engine/i18n'
+import { preloadStoryLocale } from '../engine/storyTranslationHelper'
 
 export interface ExpoHomeScreenProps {
   onStartDemo: () => void
@@ -25,7 +26,7 @@ export const ExpoHomeScreen: React.FC<ExpoHomeScreenProps> = ({ onStartDemo }) =
     if (locale === next) return
     soundManager.playSfx('click')
     if (next === 'en') {
-      await preloadLocaleBundle('en')
+      await Promise.all([preloadLocaleBundle('en'), preloadStoryLocale('en')])
     }
     setActiveLocale(next)
     setLocale(next)

@@ -6,7 +6,7 @@ import type {
   Phase, RestId, RunCommitmentPlan, TaskId, TechniqueId, TrainingRunBackup, TrainingSessionState,
 } from '../data/types'
 import { resolvePhaseHand, resolveRerollHand } from '../engine/handPipeline'
-import { EXPO_MAX_CYCLES, EXPO_SCRIPTS, EXPO_TOTAL_PHASES } from '../data/expoConfig'
+import { EXPO_ENDING_STORY_ID, EXPO_MAX_CYCLES, EXPO_SCRIPTS, EXPO_TOTAL_PHASES } from '../data/expoConfig'
 import {
   createExpoRunState,
   drawFromExpoQueue,
@@ -700,10 +700,12 @@ export const useGameStore = create<GameStoreState & GameActions>()(
               ...run,
               cycle: Math.min(nextCycle, EXPO_MAX_CYCLES),
               phase: run.phase,
-              gameState: 'STATE_RUN_COMPLETE',
+              gameState: 'STATE_FINALE_CLIMAX',
+              activeStoryId: EXPO_ENDING_STORY_ID,
+              finalEndingId: 'END_02',
             }
             const summary = evaluateExpoResult(finishedRun)
-            set({ currentRun: { ...finishedRun, finalScore: summary.score, finalEndingId: 'END_01' } })
+            set({ currentRun: { ...finishedRun, finalScore: summary.score, finalEndingId: 'END_02' } })
             return
           }
 
@@ -1366,11 +1368,13 @@ export const useGameStore = create<GameStoreState & GameActions>()(
             if (completedCount >= nextRun.activeTasks.length) {
               const finished: ActiveRunState = {
                 ...nextRun,
-                gameState: 'STATE_RUN_COMPLETE',
+                gameState: 'STATE_FINALE_CLIMAX',
+                activeStoryId: EXPO_ENDING_STORY_ID,
+                finalEndingId: 'END_02',
                 expoPendingDraftOptions: null,
               }
               const summary = evaluateExpoResult(finished)
-              set({ currentRun: { ...finished, finalScore: summary.score, finalEndingId: 'END_01' } })
+              set({ currentRun: { ...finished, finalScore: summary.score, finalEndingId: 'END_02' } })
               return
             }
             if (completedCount === 1 && !nextRun.expoDraftTriggered) {
@@ -1443,7 +1447,19 @@ export const useGameStore = create<GameStoreState & GameActions>()(
 
       dismissStoryAction: () => {
         const run = get().currentRun
-        if (run) set({
+        if (!run) return
+        if (run.isExpoMode && run.gameState === 'STATE_FINALE_CLIMAX') {
+          set({
+            currentRun: {
+              ...run,
+              activeStoryId: null,
+              gameState: 'STATE_RUN_COMPLETE',
+              finalEndingId: 'END_02',
+            },
+          })
+          return
+        }
+        set({
           currentRun: {
             ...run, activeStoryId: null,
             gameState: run.pendingEventId ? 'STATE_CAMPUS_EVENT' : 'STATE_ACTION_SELECT',
