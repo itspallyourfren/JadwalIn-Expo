@@ -6,7 +6,7 @@ import { CrystalBackdrop } from '../components/CrystalBackdrop'
 import { AboutJadwalInModal } from '../components/AboutJadwalInModal'
 import { AudioSettingsModal } from './AudioSettingsModal'
 import { soundManager } from '../components/AudioPlayer'
-import { EXPO_CHARACTER_IDS, EXPO_MAIN_GAME_URL } from '../data/expoConfig'
+import { EXPO_MAIN_GAME_URL } from '../data/expoConfig'
 import { getCharacterAsset } from '../data/assetMap'
 import { useSettingsStore } from '../store/useSettingsStore'
 import { t, preloadLocaleBundle, setActiveLocale } from '../engine/i18n'
@@ -31,12 +31,86 @@ export const ExpoHomeScreen: React.FC<ExpoHomeScreenProps> = ({ onStartDemo }) =
     setLocale(next)
   }
 
+  const raden = getCharacterAsset('CHR-01')
+  const nirmala = getCharacterAsset('CHR-02')
+  const bhumi = getCharacterAsset('CHR-07')
+
+  const regularLabel = t('expo.charSelect.regularTag', undefined, locale)
+  const expertLabel = t('expo.charSelect.expertTag', undefined, locale).split('·')[0].trim()
+
   return (
     <div className="relative w-full h-full overflow-hidden bg-[#F5EFE6] text-[#3D2614] select-none flex flex-col justify-between">
       <CrystalBackdrop src="/assets/bg/bg_main_menu.webp" />
 
-      {/* Top Bar: Badge + Language Switcher + Quick Settings */}
-      <header className="relative z-20 px-12 pt-9 flex items-center justify-between">
+      {/* Layer Belakang Menu (z-10): 3 Splash Art Bebas Tanpa Kotak */}
+      <div className="absolute inset-0 z-10 pointer-events-none overflow-hidden">
+        {/* Nirmala — tengah-atas di celah langit terbuka agar wajah & bulannya bebas halangan */}
+        <motion.div
+          initial={{ opacity: 0, y: 20, scale: 0.96 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.45, delay: 0.08 }}
+          className="absolute top-[28px] right-[290px] w-[660px] h-[660px] z-[11]"
+        >
+          <img
+            src={nirmala.splash}
+            alt={nirmala.name}
+            className="w-full h-full object-contain drop-shadow-[0_14px_24px_rgba(36,23,17,0.28)]"
+          />
+        </motion.div>
+
+        {/* Raden — kiri-tengah, sisi kirinya leluasa masuk di belakang kartu menu */}
+        <motion.div
+          initial={{ opacity: 0, x: -16, scale: 0.96 }}
+          animate={{ opacity: 1, x: 0, scale: 1 }}
+          transition={{ duration: 0.45, delay: 0.02 }}
+          className="absolute top-[210px] right-[615px] w-[690px] h-[690px] z-[12]"
+        >
+          <img
+            src={raden.splash}
+            alt={raden.name}
+            className="w-full h-full object-contain drop-shadow-[0_14px_24px_rgba(36,23,17,0.3)]"
+          />
+        </motion.div>
+
+        {/* Bhumi — kanan depan */}
+        <motion.div
+          initial={{ opacity: 0, x: 20, scale: 0.96 }}
+          animate={{ opacity: 1, x: 0, scale: 1 }}
+          transition={{ duration: 0.45, delay: 0.14 }}
+          className="absolute top-[190px] -right-[25px] w-[680px] h-[680px] z-[13]"
+        >
+          <img
+            src={bhumi.splash}
+            alt={bhumi.name}
+            className="w-full h-full object-contain drop-shadow-[0_14px_24px_rgba(36,23,17,0.3)]"
+          />
+        </motion.div>
+
+        {/* Nameplate notebook ringkas sejajar di bawah masing-masing karakter */}
+        <div className="absolute bottom-[92px] left-[885px] z-[14] flex items-center gap-2.5 px-4 py-2 rounded-xl bg-[#FAF6EE] border-2 border-[#3D2614] shadow-md">
+          <span className="text-base font-black text-[#3D2614]">{raden.name}</span>
+          <span className="px-2 py-0.5 rounded-md text-xs font-black uppercase tracking-wider bg-[#EADBCE] text-[#3D2614] border border-[#CBB59D]">
+            {regularLabel}
+          </span>
+        </div>
+
+        <div className="absolute bottom-[92px] left-[1210px] z-[14] flex items-center gap-2.5 px-4 py-2 rounded-xl bg-[#FAF6EE] border-2 border-[#3D2614] shadow-md">
+          <span className="text-base font-black text-[#3D2614]">{nirmala.name}</span>
+          <span className="px-2 py-0.5 rounded-md text-xs font-black uppercase tracking-wider bg-[#EADBCE] text-[#3D2614] border border-[#CBB59D]">
+            {regularLabel}
+          </span>
+        </div>
+
+        <div className="absolute bottom-[92px] left-[1555px] z-[14] flex items-center gap-2.5 px-4 py-2 rounded-xl bg-[#FAF6EE] border-2 border-[#3D2614] shadow-md">
+          <span className="text-base font-black text-[#3D2614]">{bhumi.name}</span>
+          <span className="px-2 py-0.5 rounded-md text-xs font-black uppercase tracking-wider bg-[#6B21A8] text-[#FAF6EE]">
+            {expertLabel}
+          </span>
+        </div>
+      </div>
+
+      {/* Top Bar (z-30): Badge + Language Switcher + Quick Settings */}
+      <header className="relative z-30 px-12 pt-9 flex items-center justify-between">
         <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-xl bg-[#3D2614] text-[#FAF6EE] border-2 border-[#241711] shadow-sm">
           <Sparkles size={16} className="text-[#F0E714]" />
           <span className="text-xs font-black uppercase tracking-wider">
@@ -92,14 +166,13 @@ export const ExpoHomeScreen: React.FC<ExpoHomeScreenProps> = ({ onStartDemo }) =
         </div>
       </header>
 
-      {/* Main Center Stage: Paper Cover Card + 3 Character Portraits */}
-      <main className="relative z-20 flex-1 flex items-center justify-center px-16 gap-14">
-        {/* Left: Title & Primary CTA */}
+      {/* Main Left Menu Card (z-20): Berada di depan layer splash art */}
+      <main className="relative z-20 flex-1 flex items-center px-14 pointer-events-none">
         <motion.div
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.3 }}
-          className="w-[760px] bg-[#FAF6EE] border-2 border-[#3D2614] rounded-3xl p-10 shadow-xl space-y-6"
+          className="pointer-events-auto w-[680px] bg-[#FAF6EE] border-2 border-[#3D2614] rounded-3xl p-10 shadow-2xl space-y-6"
         >
           <p className="text-xs font-black uppercase tracking-wider text-[#7A583A]">
             {t('expo.home.eyebrow', undefined, locale)}
@@ -139,56 +212,10 @@ export const ExpoHomeScreen: React.FC<ExpoHomeScreenProps> = ({ onStartDemo }) =
             {t('expo.home.notice', undefined, locale)}
           </p>
         </motion.div>
-
-        {/* Right: 3 Playable Character Cards Preview */}
-        <motion.div
-          initial={{ opacity: 0, x: 20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.35 }}
-          className="flex items-end gap-5"
-        >
-          {EXPO_CHARACTER_IDS.map((charId, idx) => {
-            const asset = getCharacterAsset(charId)
-            const isExpert = charId === 'CHR-07'
-            return (
-              <div
-                key={charId}
-                className={`w-[240px] bg-[#FAF6EE] border-2 border-[#3D2614] rounded-2xl overflow-hidden shadow-lg flex flex-col ${
-                  idx === 1 ? '-translate-y-6' : ''
-                }`}
-              >
-                <div
-                  className="h-[340px] w-full overflow-hidden border-b-2 border-[#3D2614] flex items-end justify-center"
-                  style={{ backgroundColor: '#F4EBE1' }}
-                >
-                  <img
-                    src={asset.splash || asset.avatar}
-                    alt={asset.name}
-                    className="w-full h-full object-cover object-top"
-                  />
-                </div>
-                <div className="p-4 flex items-center justify-between bg-[#FAF6EE]">
-                  <span className="text-lg font-black text-[#3D2614]">{asset.name}</span>
-                  <span
-                    className={`px-2.5 py-1 rounded-md text-xs font-black uppercase tracking-wider ${
-                      isExpert
-                        ? 'bg-[#6B21A8] text-[#FAF6EE]'
-                        : 'bg-[#EADBCE] text-[#3D2614] border border-[#CBB59D]'
-                    }`}
-                  >
-                    {isExpert
-                      ? t('expo.charSelect.expertTag', undefined, locale).split('·')[0].trim()
-                      : t('expo.charSelect.regularTag', undefined, locale)}
-                  </span>
-                </div>
-              </div>
-            )
-          })}
-        </motion.div>
       </main>
 
-      {/* Footer: Full Game Link */}
-      <footer className="relative z-20 px-12 pb-7 flex items-center justify-center">
+      {/* Footer (z-30): Full Game Link */}
+      <footer className="relative z-30 px-12 pb-7 flex items-center justify-center">
         <div className="px-6 py-3 rounded-xl bg-[#FAF6EE] border-2 border-[#D4C3A3] flex items-center gap-3 text-base font-bold text-[#5C3D24] shadow-sm">
           <span>{t('expo.home.fullGameHint', undefined, locale)}</span>
           <a
