@@ -58,36 +58,53 @@ export type ExpoTaskTemplate = {
   lifespanBabak: number
 }
 
-// Target identik untuk ketiga karakter agar adil & tuntas dalam 6–8 aksi (~2–3 menit)
-const TASK_SMALL_TARGETS = {
+// Target 3 tugas per karakter:
+// 1. Tugas awal (langsung di meja): cepat tuntas (1x Pomodoro = langsung siap kumpul!)
+// 2. Tugas baru 1 (masuk setelah Tugas 1 / Hari 1 Siang)
+// 3. Tugas baru 2 (masuk Hari 1 Malam / Hari 2 Pagi)
+const TASK_1_TARGETS = {
+  scale: 'Kecil' as const,
+  targetUnderstanding: 8,
+  targetProgress: 9,
+  lifespanBabak: EXPO_TOTAL_PHASES,
+}
+
+const TASK_2_TARGETS = {
   scale: 'Kecil' as const,
   targetUnderstanding: 10,
   targetProgress: 16,
   lifespanBabak: EXPO_TOTAL_PHASES,
 }
 
-const TASK_MEDIUM_TARGETS = {
+const TASK_3_TARGETS = {
   scale: 'Sedang' as const,
-  targetUnderstanding: 18,
-  targetProgress: 26,
+  targetUnderstanding: 16,
+  targetProgress: 24,
   lifespanBabak: EXPO_TOTAL_PHASES,
 }
 
-export const EXPO_TASKS_BY_CHARACTER: Record<ExpoCharacterId, readonly [ExpoTaskTemplate, ExpoTaskTemplate]> = {
+export const EXPO_TASKS_BY_CHARACTER: Record<ExpoCharacterId, readonly [ExpoTaskTemplate, ExpoTaskTemplate, ExpoTaskTemplate]> = {
   'CHR-01': [
     {
       id: 'TSK-0101',
       course: 'Komunikasi Massa',
       nameId: 'Ringkasan Artikel Media Kampus',
       nameEn: 'Campus Media Article Summary',
-      ...TASK_SMALL_TARGETS,
+      ...TASK_1_TARGETS,
     },
     {
       id: 'TSK-0102',
       course: 'Manajemen PR & Krisis',
+      nameId: 'Checklist Simulasi Konferensi Pers',
+      nameEn: 'Press Conference Checklist',
+      ...TASK_2_TARGETS,
+    },
+    {
+      id: 'TSK-0103',
+      course: 'Manajemen PR & Krisis',
       nameId: 'Draf Siaran Pers Acara Fakultas',
       nameEn: 'Faculty Event Press Release Draft',
-      ...TASK_MEDIUM_TARGETS,
+      ...TASK_3_TARGETS,
     },
   ],
   'CHR-02': [
@@ -96,14 +113,21 @@ export const EXPO_TASKS_BY_CHARACTER: Record<ExpoCharacterId, readonly [ExpoTask
       course: 'Teori Kritik Sastra',
       nameId: 'Catatan Ulasan Cerpen Pendek',
       nameEn: 'Short Story Review Notes',
-      ...TASK_SMALL_TARGETS,
+      ...TASK_1_TARGETS,
     },
     {
       id: 'TSK-0202',
+      course: 'Teori Kritik Sastra',
+      nameId: 'Ringkasan Kajian Puisi Modern',
+      nameEn: 'Modern Poetry Analysis Summary',
+      ...TASK_2_TARGETS,
+    },
+    {
+      id: 'TSK-0203',
       course: 'Penulisan Prosa Kreatif',
       nameId: 'Draf Esai Naratif Keseharian',
       nameEn: 'Everyday Narrative Essay Draft',
-      ...TASK_MEDIUM_TARGETS,
+      ...TASK_3_TARGETS,
     },
   ],
   'CHR-07': [
@@ -112,14 +136,21 @@ export const EXPO_TASKS_BY_CHARACTER: Record<ExpoCharacterId, readonly [ExpoTask
       course: 'Psikologi Klinis & Konseling Dasar',
       nameId: 'Refleksi Studi Kasus Kebiasaan Belajar',
       nameEn: 'Study Habit Case Reflection',
-      ...TASK_SMALL_TARGETS,
+      ...TASK_1_TARGETS,
     },
     {
       id: 'TSK-0702',
+      course: 'Psikologi Klinis & Konseling Dasar',
+      nameId: 'Catatan Observasi Wawancara Awal',
+      nameEn: 'Intake Interview Observation Notes',
+      ...TASK_2_TARGETS,
+    },
+    {
+      id: 'TSK-0703',
       course: 'Psikologi Kognitif & Neurosains',
       nameId: 'Peta Konsep Memori & Fokus',
       nameEn: 'Memory & Focus Concept Map',
-      ...TASK_MEDIUM_TARGETS,
+      ...TASK_3_TARGETS,
     },
   ],
 }

@@ -514,6 +514,8 @@ export type ActiveRunState = {
   expoDraftTriggered?: boolean
   expoSeenFallacyId?: TechniqueId | null
   expoPendingDraftOptions?: TechniqueId[] | null
+  expoSpawnedTaskCount?: number
+  expoPendingTaskAfterDraft?: boolean
   failedIfThenCount?: number
   judgmentOfLearningAccurateCount?: number
   practiceTestHardSuccess?: boolean

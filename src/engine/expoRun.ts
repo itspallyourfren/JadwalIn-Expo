@@ -33,25 +33,25 @@ export const createExpoRunState = (rawCharacterId: CharacterId): ActiveRunState 
   const taskTemplates = EXPO_TASKS_BY_CHARACTER[characterId]
   const uiOverride = EXPO_CHARACTER_UI_OVERRIDES[characterId]
 
-  const activeTasks: TaskRunState[] = taskTemplates.map((tpl) => ({
-    id: tpl.id,
+  const firstTask: TaskRunState = {
+    id: taskTemplates[0].id,
     characterId,
-    course: tpl.course,
-    name: tpl.nameId,
-    scale: tpl.scale,
-    targetUnderstanding: tpl.targetUnderstanding,
-    targetProgress: tpl.targetProgress,
+    course: taskTemplates[0].course,
+    name: taskTemplates[0].nameId,
+    scale: taskTemplates[0].scale,
+    targetUnderstanding: taskTemplates[0].targetUnderstanding,
+    targetProgress: taskTemplates[0].targetProgress,
     progress: 0,
-    lifespanBabak: tpl.lifespanBabak,
-    remainingBabak: tpl.lifespanBabak,
+    lifespanBabak: taskTemplates[0].lifespanBabak,
+    remainingBabak: taskTemplates[0].lifespanBabak,
     status: 'ACTIVE',
     spawnRange: { minCycle: 1, maxCycle: 1 },
     probability: 'Pasti',
-  }))
+  }
 
   const courseUnderstanding: Record<string, number> = {}
   for (const tpl of taskTemplates) {
-    // Beri sedikit modal awal pemahaman (4 poin) agar progres awal terasa responsif
+    // Beri modal awal pemahaman (4 poin) agar tugas pertama langsung siap kumpul setelah 1x Pomodoro
     courseUnderstanding[tpl.course] = 4
   }
 
@@ -68,8 +68,8 @@ export const createExpoRunState = (rawCharacterId: CharacterId): ActiveRunState 
     cycle: 1,
     phase: 'Pagi',
     stats: { ...script.initialStats },
-    activeTasks,
-    pinnedTaskIds: [activeTasks[0].id, activeTasks[1].id],
+    activeTasks: [firstTask],
+    pinnedTaskIds: [firstTask.id],
     modalQueue: [],
     pendingPinSwapTaskId: null,
     courseUnderstanding,
@@ -85,7 +85,7 @@ export const createExpoRunState = (rawCharacterId: CharacterId): ActiveRunState 
     apathyStreak: 0,
     sleepDebtNights: 0,
     activeConditions: [],
-    selectedTaskId: activeTasks[0].id,
+    selectedTaskId: firstTask.id,
     lectureActive: false,
     scheduledLectureCourse: null,
     pendingEventId: null,
@@ -129,6 +129,35 @@ export const createExpoRunState = (rawCharacterId: CharacterId): ActiveRunState 
     expoDraftTriggered: false,
     expoSeenFallacyId: null,
     expoPendingDraftOptions: null,
+    expoSpawnedTaskCount: 1,
+    expoPendingTaskAfterDraft: false,
+  }
+}
+
+export const buildNextExpoArrivalTask = (run: ActiveRunState): TaskRunState | null => {
+  if (!run.isExpoMode) return null
+  const characterId = resolveExpoCharacterId(run.characterId)
+  const templates = EXPO_TASKS_BY_CHARACTER[characterId]
+  const nextTpl = templates.find((tpl) => !run.activeTasks.some((t) => t.id === tpl.id))
+  if (!nextTpl) return null
+
+  const elapsedPhases = (run.cycle - 1) * 4 + ['Pagi', 'Siang', 'Sore', 'Malam'].indexOf(run.phase)
+  const remaining = Math.max(1, EXPO_MAX_CYCLES * 4 - elapsedPhases)
+
+  return {
+    id: nextTpl.id,
+    characterId,
+    course: nextTpl.course,
+    name: nextTpl.nameId,
+    scale: nextTpl.scale,
+    targetUnderstanding: nextTpl.targetUnderstanding,
+    targetProgress: nextTpl.targetProgress,
+    progress: 0,
+    lifespanBabak: nextTpl.lifespanBabak,
+    remainingBabak: remaining,
+    status: 'ACTIVE',
+    spawnRange: { minCycle: run.cycle, maxCycle: run.cycle },
+    probability: 'Pasti',
   }
 }
 
@@ -196,12 +225,15 @@ export const getExpoDraftOptions = (characterId: CharacterId): TechniqueId[] => 
 
 export const shouldEndExpoRun = (run: ActiveRunState): boolean => {
   if (!run.isExpoMode) return false
-  const allCompleted = run.activeTasks.length > 0 && run.activeTasks.every((t) => t.status === 'COMPLETED')
+  const templates = EXPO_TASKS_BY_CHARACTER[resolveExpoCharacterId(run.characterId)]
+  const allCompleted =
+    run.activeTasks.length >= templates.length && run.activeTasks.every((t) => t.status === 'COMPLETED')
   return allCompleted || run.cycle > EXPO_MAX_CYCLES
 }
 
 export const evaluateExpoResult = (run: ActiveRunState): ExpoRunSummary => {
-  const totalTasks = run.activeTasks.length
+  const templates = EXPO_TASKS_BY_CHARACTER[resolveExpoCharacterId(run.characterId)]
+  const totalTasks = Math.max(templates.length, run.activeTasks.length)
   const completedCount = run.activeTasks.filter((t) => t.status === 'COMPLETED').length
   const phasesPlayed = Math.max(1, run.actionHistory.length)
 
@@ -226,7 +258,7 @@ export const evaluateExpoResult = (run: ActiveRunState): ExpoRunSummary => {
   let predicate: ExpoPredicateId = 'napas'
   if (completedCount >= totalTasks && run.stats.stress <= 7 && run.stats.joy >= 3) {
     predicate = 'mantap'
-  } else if (completedCount >= totalTasks || (completedCount >= 1 && partialScore >= 60)) {
+  } else if (completedCount >= 2 || (completedCount >= 1 && partialScore >= 50)) {
     predicate = 'santai'
   }
 

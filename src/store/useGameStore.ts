@@ -6,8 +6,9 @@ import type {
   Phase, RestId, RunCommitmentPlan, TaskId, TechniqueId, TrainingRunBackup, TrainingSessionState,
 } from '../data/types'
 import { resolvePhaseHand, resolveRerollHand } from '../engine/handPipeline'
-import { EXPO_ENDING_STORY_ID, EXPO_MAX_CYCLES, EXPO_SCRIPTS, EXPO_TOTAL_PHASES } from '../data/expoConfig'
+import { EXPO_ENDING_STORY_ID, EXPO_MAX_CYCLES, EXPO_SCRIPTS, EXPO_TASKS_BY_CHARACTER, EXPO_TOTAL_PHASES } from '../data/expoConfig'
 import {
+  buildNextExpoArrivalTask,
   createExpoRunState,
   drawFromExpoQueue,
   evaluateExpoResult,
@@ -694,7 +695,9 @@ export const useGameStore = create<GameStoreState & GameActions>()(
           const targetPhase = PHASES[targetIdx % PHASES.length] as Phase
           const nextCycle = run.cycle + (isNightCrossed ? 1 : 0)
 
-          const allDone = run.activeTasks.length > 0 && run.activeTasks.every((t) => t.status === 'COMPLETED')
+          const allDone =
+            run.activeTasks.length >= EXPO_TASKS_BY_CHARACTER[resolveExpoCharacterId(run.characterId)].length &&
+            run.activeTasks.every((t) => t.status === 'COMPLETED')
           if (allDone || nextCycle > EXPO_MAX_CYCLES) {
             const finishedRun: ActiveRunState = {
               ...run,
@@ -744,16 +747,36 @@ export const useGameStore = create<GameStoreState & GameActions>()(
           nextHand = []
           let nextAlerts = [...(delayed.run.pendingFloatingAlerts ?? [])]
           let pendingEventId = run.pendingEventId
+          let pendingTaskArrival = run.pendingTaskArrival ?? null
+          let expoSpawnedTaskCount = run.expoSpawnedTaskCount ?? run.activeTasks.length
           let expoEventTriggered = run.expoEventTriggered
           let expoFallacyTriggered = run.expoFallacyTriggered
           let expoSeenFallacyId = run.expoSeenFallacyId ?? null
 
           const script = EXPO_SCRIPTS[resolveExpoCharacterId(run.characterId)]
 
-          // 1Ã— Event kampus ringan setelah Hari 1 Siang (masuk Sore)
+          // 1x Event kampus ringan setelah Hari 1 Siang (masuk Sore)
           if (run.cycle === 1 && run.phase === 'Siang' && !expoEventTriggered) {
             pendingEventId = script.scheduledEventId
             expoEventTriggered = true
+          }
+
+          // Tugas 2 masuk otomatis di Hari 1 Sore jika belum masuk lewat selesainya Tugas 1
+          if (nextCycle === 1 && targetPhase === 'Sore' && expoSpawnedTaskCount < 2 && !pendingTaskArrival) {
+            const t2 = buildNextExpoArrivalTask({ ...delayed.run, cycle: nextCycle, phase: targetPhase })
+            if (t2) {
+              pendingTaskArrival = t2
+              expoSpawnedTaskCount = 2
+            }
+          }
+
+          // Tugas 3 masuk di awal Hari 2 Pagi
+          if (isNightCrossed && nextCycle === 2 && expoSpawnedTaskCount < 3 && !pendingTaskArrival) {
+            const nextTask = buildNextExpoArrivalTask({ ...delayed.run, cycle: nextCycle, phase: targetPhase })
+            if (nextTask) {
+              pendingTaskArrival = nextTask
+              expoSpawnedTaskCount = Math.min(3, expoSpawnedTaskCount + 1)
+            }
           }
 
           // 1Ã— Logical Fallacy masuk saat Hari 1 Malam
@@ -783,6 +806,8 @@ export const useGameStore = create<GameStoreState & GameActions>()(
               stats: nextStats,
               hand: nextHand,
               pendingEventId,
+              pendingTaskArrival,
+              expoSpawnedTaskCount,
               expoEventTriggered,
               expoFallacyTriggered,
               expoSeenFallacyId,
@@ -1364,8 +1389,9 @@ export const useGameStore = create<GameStoreState & GameActions>()(
         if (run) {
           const nextRun = applyTurnInTask(run, taskId)
           if (run.isExpoMode) {
+            const totalExpoTasks = EXPO_TASKS_BY_CHARACTER[resolveExpoCharacterId(nextRun.characterId)].length
             const completedCount = nextRun.activeTasks.filter((t) => t.status === 'COMPLETED').length
-            if (completedCount >= nextRun.activeTasks.length) {
+            if (completedCount >= totalExpoTasks) {
               const finished: ActiveRunState = {
                 ...nextRun,
                 gameState: 'STATE_FINALE_CLIMAX',
@@ -1383,6 +1409,7 @@ export const useGameStore = create<GameStoreState & GameActions>()(
                   ...nextRun,
                   expoDraftTriggered: true,
                   expoPendingDraftOptions: getExpoDraftOptions(nextRun.characterId),
+                  expoPendingTaskAfterDraft: (nextRun.expoSpawnedTaskCount ?? nextRun.activeTasks.length) < 2,
                 },
               })
               return

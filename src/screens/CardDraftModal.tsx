@@ -9,6 +9,7 @@ import { FigmaCardView } from '../prototype/card_lab/FigmaCardView';
 import teknikJson from '../data/teknik.json';
 import type { TechniqueData, TechniqueId } from '../data/types';
 import { generateDraftOptions, getCardTier, getCardTierBadgeStyle } from '../engine/deck';
+import { buildNextExpoArrivalTask } from '../engine/expoRun';
 import { getChapter } from '../engine/formula';
 import { createRng } from '../engine/rng';
 import { useGameStore } from '../store/useGameStore';
@@ -72,13 +73,23 @@ export const CardDraftModal: React.FC<CardDraftModalProps> = ({ isOpen, onClose 
     useGameStore.setState((s) => {
       if (!s.currentRun) return s;
       const isAlreadyInDeck = s.currentRun.deck.includes(cardId);
+      const nextHand = s.currentRun.isExpoMode && s.currentRun.hand.length < 4 ? [...s.currentRun.hand, cardId] : s.currentRun.hand;
+      let nextTaskArrival = s.currentRun.pendingTaskArrival ?? null;
+      let nextSpawnedCount = s.currentRun.expoSpawnedTaskCount ?? s.currentRun.activeTasks.length;
+      if (s.currentRun.isExpoMode && s.currentRun.expoPendingTaskAfterDraft && !nextTaskArrival) {
+        nextTaskArrival = buildNextExpoArrivalTask(s.currentRun);
+        if (nextTaskArrival) nextSpawnedCount = Math.max(nextSpawnedCount, 2);
+      }
       return {
         currentRun: {
           ...s.currentRun,
           deck: isAlreadyInDeck ? s.currentRun.deck : [...s.currentRun.deck, cardId],
           drawPile: isAlreadyInDeck ? s.currentRun.drawPile : [...s.currentRun.drawPile, cardId],
-          hand: s.currentRun.isExpoMode && s.currentRun.hand.length < 4 ? [...s.currentRun.hand, cardId] : s.currentRun.hand,
+          hand: nextHand,
           expoPendingDraftOptions: null,
+          expoPendingTaskAfterDraft: false,
+          pendingTaskArrival: nextTaskArrival,
+          expoSpawnedTaskCount: nextSpawnedCount,
           lastDraftCycle: s.currentRun.cycle,
           decisionStartedAt: Date.now(),
           pendingFloatingAlerts: [
@@ -97,7 +108,21 @@ export const CardDraftModal: React.FC<CardDraftModalProps> = ({ isOpen, onClose 
     useGameStore.setState((s) => {
       if (!s.currentRun) return s;
       if (s.currentRun.isExpoMode) {
-        return { currentRun: { ...s.currentRun, expoPendingDraftOptions: null } };
+        let nextTaskArrival = s.currentRun.pendingTaskArrival ?? null;
+        let nextSpawnedCount = s.currentRun.expoSpawnedTaskCount ?? s.currentRun.activeTasks.length;
+        if (s.currentRun.expoPendingTaskAfterDraft && !nextTaskArrival) {
+          nextTaskArrival = buildNextExpoArrivalTask(s.currentRun);
+          if (nextTaskArrival) nextSpawnedCount = Math.max(nextSpawnedCount, 2);
+        }
+        return {
+          currentRun: {
+            ...s.currentRun,
+            expoPendingDraftOptions: null,
+            expoPendingTaskAfterDraft: false,
+            pendingTaskArrival: nextTaskArrival,
+            expoSpawnedTaskCount: nextSpawnedCount,
+          },
+        };
       }
       return {
         currentRun: {

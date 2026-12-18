@@ -382,15 +382,18 @@ export const applyAcceptArrivalTask = (run: ActiveRunState): ActiveRunState => {
     : arrival.scale === 'Tugas Akhir'
       ? semBabak
       : Math.min(arrival.remainingBabak, semBabak)
-  const tasks = run.activeTasks.map((t) =>
-    t.id === arrival.id
-      ? {
-          ...t,
-          status: 'ACTIVE' as const,
-          remainingBabak: actualRemaining,
-        }
-      : t
-  )
+  const exists = run.activeTasks.some((t) => t.id === arrival.id)
+  const tasks = exists
+    ? run.activeTasks.map((t) =>
+        t.id === arrival.id
+          ? {
+              ...t,
+              status: 'ACTIVE' as const,
+              remainingBabak: run.isExpoMode ? arrival.remainingBabak : actualRemaining,
+            }
+          : t
+      )
+    : [...run.activeTasks, { ...arrival, status: 'ACTIVE' as const }]
   const logEntry = {
     id: `act-${Date.now()}`,
     cycle: run.cycle,
@@ -406,7 +409,11 @@ export const applyAcceptArrivalTask = (run: ActiveRunState): ActiveRunState => {
       `Tenggat Waktu: ${actualRemaining} Babak`,
     ],
   }
-  const followUpArrival = run.cycle <= 13 ? getNextEligibleArrivalTask(tasks, run.characterId, run.cycle) : null
+  const followUpArrival = run.isExpoMode
+    ? null
+    : run.cycle <= 13
+    ? getNextEligibleArrivalTask(tasks, run.characterId, run.cycle)
+    : null
   const isBhumiEasy = run.characterId === 'CHR-22'
   const validPins = (run.pinnedTaskIds ?? []).filter((pid) => tasks.some((t) => t.id === pid && t.status === 'ACTIVE'))
   const nextSelectedId = run.selectedTaskId && validPins.includes(run.selectedTaskId) ? run.selectedTaskId : (validPins[0] ?? null)

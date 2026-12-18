@@ -139,8 +139,9 @@ export const TaskArrivalModal: React.FC<TaskArrivalModalProps> = ({
               <div className="grid grid-cols-2 gap-3.5 w-full">
                 {/* Opsi 1: Pasang Langsung di Meja */}
                 <button
+                  id="expo-task-arrival-pin"
                   onClick={() => onAccept(true)}
-                  className="relative overflow-hidden py-3.5 px-4 bg-[#4A3325] hover:bg-[#362217] text-white rounded-xl flex items-center justify-center gap-2.5 cursor-pointer transition-all shadow-md active:scale-[0.98] flat-sheen"
+                  className="pointer-events-auto relative overflow-hidden py-3.5 px-4 bg-[#4A3325] hover:bg-[#362217] text-white rounded-xl flex items-center justify-center gap-2.5 cursor-pointer transition-all shadow-md active:scale-[0.98] flat-sheen"
                 >
                   <Pin size={17} className="shrink-0" />
                   <div className="flex flex-col text-left">
@@ -151,8 +152,9 @@ export const TaskArrivalModal: React.FC<TaskArrivalModalProps> = ({
 
                 {/* Opsi 2: Simpan di Laci Tugas */}
                 <button
+                  id="expo-task-arrival-drawer"
                   onClick={() => onAccept(false)}
-                  className="relative overflow-hidden py-3.5 px-4 bg-[#FAF6EE] border-2 border-[#4A3325]/40 hover:border-[#4A3325] hover:bg-[#F5EDE0] text-[#241711] rounded-xl flex items-center justify-center gap-2.5 cursor-pointer transition-colors active:scale-[0.98] flat-sheen"
+                  className="pointer-events-auto relative overflow-hidden py-3.5 px-4 bg-[#FAF6EE] border-2 border-[#4A3325]/40 hover:border-[#4A3325] hover:bg-[#F5EDE0] text-[#241711] rounded-xl flex items-center justify-center gap-2.5 cursor-pointer transition-colors active:scale-[0.98] flat-sheen"
                 >
                   <FolderOpen size={17} className="text-[#4A3325] shrink-0" />
                   <div className="flex flex-col text-left">

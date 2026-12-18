@@ -9,6 +9,7 @@ import { CrystalBackdrop } from '../components/CrystalBackdrop';
 import { CrystalEdgeDock } from '../components/CrystalEdgeDock';
 import { AboutJadwalInModal } from '../components/AboutJadwalInModal';
 import { ExpoSpotlightTour } from '../components/ExpoSpotlightTour';
+import { ExpoHelpAdvisor } from '../components/ExpoHelpAdvisor';
 import { DrawerSplashPopup, type DrawerSplashItem } from '../components/DrawerSplashPopup';
 import { FloatingNumbersFx, type FloatingItem } from '../components/FloatingNumbersFx';
 import { startGameplayHelpTour } from '../components/GameplayHelpTour';
@@ -1679,9 +1680,17 @@ export const GameplayScreen: React.FC<{
         />
       )}
       <AboutJadwalInModal isOpen={isAboutOpen} onClose={() => setAboutOpen(false)} />
-      {run.isExpoMode && !hasSeenExpoTour && !isPauseOpen && !isAboutOpen && !isDraftOpen && (
-        <ExpoSpotlightTour isActive={true} onFinish={() => setHasSeenExpoTour(true)} />
+      {run.isExpoMode && !hasSeenExpoTour && !isPauseOpen && !isAboutOpen && (
+        <ExpoSpotlightTour
+          isActive={true}
+          run={run}
+          selectedCardId={selectedCardId}
+          isTurnInModalOpen={Boolean(turnInTaskTarget)}
+          isDraftOpen={isDraftOpen}
+          onFinish={() => setHasSeenExpoTour(true)}
+        />
       )}
+      {run.isExpoMode && <ExpoHelpAdvisor run={run} />}
     </div>
   );
 };

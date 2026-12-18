@@ -15,6 +15,7 @@ import { getStorySceneLines } from './story'
 import { UI_ID } from '../data/locales/ui_id'
 import { UI_EN } from '../data/locales/ui_en'
 import {
+  buildNextExpoArrivalTask,
   createExpoRunState,
   drawFromExpoQueue,
   evaluateExpoResult,
@@ -22,6 +23,7 @@ import {
   rerollFromExpoQueue,
   shouldEndExpoRun,
 } from './expoRun'
+import { evaluateExpoAdvice } from './expoAdvisor'
 import { useGameStore } from '../store/useGameStore'
 
 const publicDir = path.resolve(__dirname, '../../public')
@@ -31,22 +33,28 @@ describe('Expo Run Engine & Configuration', () => {
     useGameStore.getState().quitToMainMenu()
   })
 
-  it('initializes all 3 curated characters with 2 pinned tasks and unique IDs', () => {
+  it('initializes all 3 curated characters with Task 1 on desk and 3 total tasks queued', () => {
     const allTaskIds = new Set<string>()
     for (const charId of EXPO_CHARACTER_IDS) {
       const run = createExpoRunState(charId)
       expect(run.isExpoMode).toBe(true)
       expect(run.characterId).toBe(charId)
-      expect(run.activeTasks).toHaveLength(2)
-      expect(run.pinnedTaskIds).toHaveLength(2)
+      expect(run.activeTasks).toHaveLength(1)
+      expect(run.pinnedTaskIds).toHaveLength(1)
       expect(run.activeTasks[0].scale).toBe('Kecil')
-      expect(run.activeTasks[1].scale).toBe('Sedang')
       expect(run.hand).toHaveLength(3)
-      for (const task of run.activeTasks) {
-        expect(allTaskIds.has(task.id)).toBe(false)
-        allTaskIds.add(task.id)
-        expect(run.courseUnderstanding[task.course]).toBeGreaterThanOrEqual(0)
-      }
+      const t1 = run.activeTasks[0]
+      expect(allTaskIds.has(t1.id)).toBe(false)
+      allTaskIds.add(t1.id)
+      const t2 = buildNextExpoArrivalTask(run)
+      expect(t2).not.toBeNull()
+      expect(allTaskIds.has(t2!.id)).toBe(false)
+      allTaskIds.add(t2!.id)
+      const t3 = buildNextExpoArrivalTask({ ...run, activeTasks: [t1, t2!] })
+      expect(t3).not.toBeNull()
+      expect(t3!.scale).toBe('Sedang')
+      expect(allTaskIds.has(t3!.id)).toBe(false)
+      allTaskIds.add(t3!.id)
       if (charId === 'CHR-07') {
         expect(run.energyReserve).toBe(0)
         expect(run.isOverwhelmed).toBe(false)
@@ -55,11 +63,18 @@ describe('Expo Run Engine & Configuration', () => {
   })
 
   it('uses identical target numbers across all 3 characters with unique task names', () => {
-    const raden = createExpoRunState('CHR-01').activeTasks
-    const nirmala = createExpoRunState('CHR-02').activeTasks
-    const bhumi = createExpoRunState('CHR-07').activeTasks
+    const makeAll3 = (charId: 'CHR-01' | 'CHR-02' | 'CHR-07') => {
+      const r = createExpoRunState(charId)
+      const t1 = r.activeTasks[0]
+      const t2 = buildNextExpoArrivalTask(r)!
+      const t3 = buildNextExpoArrivalTask({ ...r, activeTasks: [t1, t2] })!
+      return [t1, t2, t3]
+    }
+    const raden = makeAll3('CHR-01')
+    const nirmala = makeAll3('CHR-02')
+    const bhumi = makeAll3('CHR-07')
 
-    for (let i = 0; i < 2; i += 1) {
+    for (let i = 0; i < 3; i += 1) {
       expect(nirmala[i].targetProgress).toBe(raden[i].targetProgress)
       expect(nirmala[i].targetUnderstanding).toBe(raden[i].targetUnderstanding)
       expect(bhumi[i].targetProgress).toBe(raden[i].targetProgress)
@@ -131,22 +146,18 @@ describe('Expo Run Engine & Configuration', () => {
     expect(shouldEndExpoRun({ ...run, cycle: 3 })).toBe(true)
   })
 
-  it('offers 1 curated draft on turning in Task 1 and triggers Ending 2 VN on Task 2', () => {
+  it('offers 1 curated draft on Task 1 turn-in, spawns Task 2 & Task 3, and triggers Ending 2 VN on Task 3', () => {
     useGameStore.getState().initRun('CHR-02')
     useGameStore.getState().dismissStoryAction()
     const run = useGameStore.getState().currentRun!
     const t1 = run.activeTasks[0]
-    const t2 = run.activeTasks[1]
 
-    // Mark both tasks ready
+    // Mark Task 1 ready
     useGameStore.setState({
       currentRun: {
         ...run,
-        activeTasks: run.activeTasks.map((t) => ({ ...t, progress: t.targetProgress })),
-        courseUnderstanding: {
-          [t1.course]: t1.targetUnderstanding,
-          [t2.course]: t2.targetUnderstanding,
-        },
+        activeTasks: [{ ...t1, progress: t1.targetProgress }],
+        courseUnderstanding: { ...run.courseUnderstanding, [t1.course]: t1.targetUnderstanding },
       },
     })
 
@@ -154,13 +165,34 @@ describe('Expo Run Engine & Configuration', () => {
     const afterT1 = useGameStore.getState().currentRun!
     expect(afterT1.expoDraftTriggered).toBe(true)
     expect(afterT1.expoPendingDraftOptions).toEqual(['TEK_15', 'TEK_06', 'TEK_10'])
-    expect(afterT1.gameState).toBe('STATE_ACTION_SELECT')
+    expect(afterT1.expoPendingTaskAfterDraft).toBe(true)
 
-    useGameStore.getState().turnInTask(t2.id)
-    const afterT2 = useGameStore.getState().currentRun!
-    expect(afterT2.gameState).toBe('STATE_FINALE_CLIMAX')
-    expect(afterT2.activeStoryId).toBe('STR_END_02_UNIV')
-    expect(afterT2.finalEndingId).toBe('END_02')
+    // Simulate receiving Task 2 & Task 3 and finishing them
+    const t2 = buildNextExpoArrivalTask(afterT1)!
+    const t3 = buildNextExpoArrivalTask({ ...afterT1, activeTasks: [...afterT1.activeTasks, t2] })!
+    useGameStore.setState({
+      currentRun: {
+        ...afterT1,
+        expoPendingDraftOptions: null,
+        expoPendingTaskAfterDraft: false,
+        activeTasks: [
+          ...afterT1.activeTasks,
+          { ...t2, status: 'COMPLETED', progress: t2.targetProgress },
+          { ...t3, progress: t3.targetProgress },
+        ],
+        courseUnderstanding: {
+          ...afterT1.courseUnderstanding,
+          [t2.course]: t2.targetUnderstanding,
+          [t3.course]: t3.targetUnderstanding,
+        },
+      },
+    })
+
+    useGameStore.getState().turnInTask(t3.id)
+    const afterT3 = useGameStore.getState().currentRun!
+    expect(afterT3.gameState).toBe('STATE_FINALE_CLIMAX')
+    expect(afterT3.activeStoryId).toBe('STR_END_02_UNIV')
+    expect(afterT3.finalEndingId).toBe('END_02')
     useGameStore.getState().dismissStoryAction()
     const completed = useGameStore.getState().currentRun!
     expect(completed.gameState).toBe('STATE_RUN_COMPLETE')
@@ -169,24 +201,29 @@ describe('Expo Run Engine & Configuration', () => {
 
   it('evaluates 3 friendly booth predicates correctly', () => {
     const base = createExpoRunState('CHR-07')
+    const t1 = base.activeTasks[0]
+    const t2 = buildNextExpoArrivalTask(base)!
+    const t3 = buildNextExpoArrivalTask({ ...base, activeTasks: [t1, t2] })!
+    const all3Completed = [t1, t2, t3].map((t) => ({ ...t, status: 'COMPLETED' as const, progress: t.targetProgress }))
+
     const mantap = evaluateExpoResult({
       ...base,
       stats: { energy: 7, joy: 6, stress: 3 },
-      activeTasks: base.activeTasks.map((t) => ({ ...t, status: 'COMPLETED', progress: t.targetProgress })),
+      activeTasks: all3Completed,
     })
     expect(mantap.predicate).toBe('mantap')
 
     const santai = evaluateExpoResult({
       ...base,
       stats: { energy: 3, joy: 2, stress: 9 },
-      activeTasks: base.activeTasks.map((t) => ({ ...t, status: 'COMPLETED', progress: t.targetProgress })),
+      activeTasks: all3Completed,
     })
     expect(santai.predicate).toBe('santai')
 
     const napas = evaluateExpoResult({
       ...base,
       stats: { energy: 2, joy: 1, stress: 9 },
-      activeTasks: base.activeTasks.map((t) => ({ ...t, status: 'ACTIVE', progress: 0 })),
+      activeTasks: [t1].map((t) => ({ ...t, status: 'ACTIVE', progress: 0 })),
     })
     expect(napas.predicate).toBe('napas')
   })
@@ -248,6 +285,7 @@ describe('Expo Run Engine & Configuration', () => {
       'screens/ExpoResultScreen.tsx',
       'components/AboutJadwalInModal.tsx',
       'components/ExpoSpotlightTour.tsx',
+      'components/ExpoHelpAdvisor.tsx',
       'components/CrystalEdgeDock.tsx',
       'screens/CharacterSelectScreen.tsx',
       'screens/CharacterBriefingScreen.tsx',
@@ -266,5 +304,57 @@ describe('Expo Run Engine & Configuration', () => {
       }
     }
     expect(missingKeys).toEqual([])
+  })
+
+  it('detects all key gameplay conditions in evaluateExpoAdvice', () => {
+    const base = createExpoRunState('CHR-01')
+    const t1 = base.activeTasks[0]
+
+    // 1. Task ready to turn in
+    const ready = evaluateExpoAdvice({
+      ...base,
+      activeTasks: [{ ...t1, progress: t1.targetProgress }],
+      courseUnderstanding: { ...base.courseUnderstanding, [t1.course]: t1.targetUnderstanding },
+    })
+    expect(ready.id).toBe('task-ready')
+
+    // 2. Understanding full, Progress low
+    const uFull = evaluateExpoAdvice({
+      ...base,
+      activeTasks: [{ ...t1, progress: 2 }],
+      courseUnderstanding: { ...base.courseUnderstanding, [t1.course]: t1.targetUnderstanding },
+    })
+    expect(uFull.id).toBe('understanding-full-progress-low')
+    expect(uFull.recommendedCards.length).toBeGreaterThan(0)
+
+    // 3. Progress full, Understanding low
+    const pFull = evaluateExpoAdvice({
+      ...base,
+      activeTasks: [{ ...t1, progress: t1.targetProgress }],
+      courseUnderstanding: { ...base.courseUnderstanding, [t1.course]: 2 },
+    })
+    expect(pFull.id).toBe('progress-full-understanding-low')
+    expect(pFull.recommendedCards.length).toBeGreaterThan(0)
+
+    // 4. Energy exhausted
+    const lowEnergy = evaluateExpoAdvice({
+      ...base,
+      stats: { ...base.stats, energy: 0 },
+    })
+    expect(lowEnergy.id).toBe('energy-low')
+
+    // 5. Fallacy in hand
+    const fallacy = evaluateExpoAdvice({
+      ...base,
+      hand: ['FAL_03', 'TEK_01', 'TEK_08'],
+    })
+    expect(fallacy.id).toBe('fallacy-in-hand')
+
+    // 6. Pending new task arrival modal
+    const arrival = evaluateExpoAdvice({
+      ...base,
+      pendingTaskArrival: buildNextExpoArrivalTask(base),
+    })
+    expect(arrival.id).toBe('modal-task-arrival')
   })
 })

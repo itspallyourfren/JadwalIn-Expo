@@ -58,7 +58,13 @@ export const TurnInModal: React.FC<TurnInModalProps> = ({
     : task.remainingBabak;
   const isEarly = rem >= 4;
   const isNearDeadline = rem <= 1;
-  const projectedGrade = getProjectedGrade(currentUnderstanding);
+  const projectedGrade = currentRun?.isExpoMode
+    ? currentUnderstanding >= task.targetUnderstanding
+      ? 'A'
+      : currentUnderstanding >= Math.round(task.targetUnderstanding * 0.7)
+        ? 'B+'
+        : 'B'
+    : getProjectedGrade(currentUnderstanding);
   const reliefBurden = task.isOptionalTask ? 0 : (MENTAL_BURDEN_BY_SCALE[task.scale] ?? 1);
 
   const timingBadge = isEarly
@@ -293,6 +299,7 @@ export const TurnInModal: React.FC<TurnInModalProps> = ({
             <div className="flex items-center justify-end gap-3 pt-3 border-t border-[var(--color-coffee-umber)]/20">
               {isStamped ? (
                 <button
+                  id="tutorial-turnin-continue"
                   type="button"
                   onClick={() => {
                     soundManager.playCue('select');

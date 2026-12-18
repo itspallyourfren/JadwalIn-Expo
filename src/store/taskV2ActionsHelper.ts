@@ -38,6 +38,7 @@ import { decrementConditionsCountdown } from './gameTurn'
 
 export const syncEndgameTrigger = (run: ActiveRunState): ActiveRunState => {
   if (
+    run.isExpoMode ||
     run.endgamePhase ||
     run.pendingEndgameChoice ||
     run.gameState === 'STATE_GAME_OVER' ||

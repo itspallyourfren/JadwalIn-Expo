@@ -372,7 +372,7 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
               {/* Klip Pembatas Binder di Kanan (Index Tab / Bookmark Clip untuk Kumpul Tugas 100% atau 85% Nekat) */}
               {isReady ? (
                 <motion.button
-                  id={task.id === 'TSK-0101' ? 'tutorial-turnin-button' : undefined}
+                  id={task.id === 'TSK-0101' || task.id === 'TSK-0201' || task.id === 'TSK-0701' ? 'tutorial-turnin-button' : undefined}
                   whileHover={{ x: 4, scale: 1.03 }}
                   whileTap={{ scale: 0.96 }}
                   onClick={(e) => {
