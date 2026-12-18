@@ -1,0 +1,140 @@
+[
+  {
+    "name": "The Zone",
+    "type": "Buff",
+    "description": "Terpicu jika stat Joy lebih dari sama dengan 7 dan Stres kurang dari sama dengan 4 di akhir babak sebelumnya. Bertahan selama 2 babak berturut-turut (3 babak untuk Sheva).",
+    "effect": "Setiap kartu aksi belajar/nugas memberikan bonus PROGRES PENGERJAAN Plus 5 poin per babak. Biaya konsumsi Energi berkurang 1 poin per aksi."
+  },
+  {
+    "name": "Adrenaline Rush",
+    "type": "Buff",
+    "description": "Terpicu otomatis saat memasuki babak Malam jika ada tugas dengan sisa tenggat kurang dari 1 hari yang belum selesai. Bertahan selama babak Malam.",
+    "effect": "Kecepatan pengerjaan tugas meningkat 2x lipat (+100% Progres Pengerjaan). Kebal rasa kantuk. Efek Samping: Di babak Pagi berikutnya, Stres Plus 4 dan Energi turun ke 1."
+  },
+  {
+    "name": "Calm Noon",
+    "type": "Buff",
+    "description": "Terpicu jika pemain menyempatkan aksi istirahat di babak Sore setelah belajar di babak Siang (jeda 1 hari sebelum aktif lagi). Bertahan selama babak Malam.",
+    "effect": "Mengurangi 3 poin Stres seketika dan memulihkan 2 poin Joy. Memberikan bonus Plus 4 PROGRES PENGERJAAN pada aksi apapun di babak Malam kepada 2 tugas acak."
+  },
+  {
+    "name": "Task Freeze",
+    "type": "Debuff",
+    "description": "Terpicu jika Joy kurang dari sama dengan 0 atau terdapat lebih dari 3 tugas aktif mendekati tenggat (Kurang dari 1 minggu). Bertahan sampai Joy meningkat ke minimal 2.",
+    "effect": "Aksi istirahat hanya memulihkan 75% Joy dari nilai normal, minimal memulihkan 2 Joy."
+  },
+  {
+    "name": "Burnout Kronis",
+    "type": "Debuff",
+    "description": "Terpicu jika Stres mencapai lebih dari sama dengan 10 selama 2 babak berturut-turut. Bertahan hingga Stres turun ke bawah 6.",
+    "effect": "Batas maksimal Energi terkunci di angka 5. Peluang 40% aksi nugas gagal total (Tidak memberikan efek apa-apa) dan memicu istirahat paksa selama 1 babak."
+  },
+  {
+    "name": "Sleep Debt",
+    "type": "Debuff",
+    "description": "Terpicu jika pemain memaksakan aksi selain istirahat selama 3 hari berturut-turut di babak Malam. Bertahan sepanjang babak Pagi keesokan harinya.",
+    "effect": "Jika terpicu (begadang 3 malam beruntun), karakter mengalami keterlambatan bangun: fase Pagi di keesokan harinya otomatis terlewati/skip (pemain kehilangan 1 giliran babak, alur langsung berpindah ke fase Siang)."
+  },
+  {
+    "name": "Beban Mental Berlebih (Mental Burden)",
+    "type": "Debuff",
+    "description": "Terpicu jika Total Beban Mental tugas aktif melebihi ambang batas toleransi (> 6 Beban Kumulatif: Kecil = 1, Sedang = 2, Besar = 3, TA = 4). Bertahan selama beban > 6.",
+    "effect": "Penalti +1 Stres pasif per cycle dan penurunan efisiensi progres tugas (-10% per poin kelebihan beban, maksimal -40%). Mitigasi via Drop Tugas atau istirahat."
+  },
+  {
+    "name": "Penalti Stres Tinggi (High Stress)",
+    "type": "Debuff",
+    "description": "Terpicu saat Stres karakter mencapai >= 8 (Pinalti Fokus) hingga 9 di akhir babak. Bertahan sampai Stres turun di bawah 8.",
+    "effect": "Multiplier progres pengerjaan turun menjadi 0.75x (-25% efisiensi) dan mengunci bonus pemahaman over-cap (maksimal 100%)."
+  },
+  {
+    "name": "Panik Presensi (Danger Zone Absensi)",
+    "type": "Debuff",
+    "description": "Terpicu otomatis jika karakter telah menggunakan 1x kuota toleransi bolos kuliah (sisa toleransi 0x). Bertahan hingga akhir semester.",
+    "effect": "Peringatan status bahaya: jika bolos sekali lagi (>= 2x bolos), mata kuliah terkait otomatis Gugur / Nilai E (0 SKS) yang memicu kegagalan run (Loss Condition)."
+  },
+  {
+    "name": "Aturan 85% (Ambang Submit Darurat)",
+    "type": "Mekanik Khusus",
+    "description": "Terpicu saat Progres Tugas Akhir mencapai minimal 85% (>= 85 poin) di Chapter Finale (Cycle 13-16).",
+    "effect": "Membuka opsi submit instan untuk menuntaskan Tugas Akhir seketika tanpa harus mencapai 100%, dengan penalti penurunan 1 tier rolling grade evaluasi."
+  },
+  {
+    "name": "Efek Prioritas (Priority Effect)",
+    "type": "Mekanik Khusus",
+    "description": "Terpicu seketika saat memainkan kartu teknik berlabel EFEK PRIORITAS (misal: Temptation Bundling, Premortem Analysis). Bertahan pada babak tersebut.",
+    "effect": "Mengesampingkan kalkulasi modifikasi stat reguler dan langsung mengunci nilai stat karakter (kebal terhadap modifikasi stat lain pada babak yang sama)."
+  },
+  {
+    "name": "Mastery Sempurna (Over-Cap Mastery)",
+    "type": "Buff",
+    "description": "Terpicu jika Poin Pemahaman mata kuliah mencapai 101% - 120% (Shared Course Pool). Bertahan sepanjang semester.",
+    "effect": "Jaminan 100% meraih predikat unggul (A- 25%, A 75%) saat tugas dievaluasi, serta memperkuat skor akhir run untuk gelar Cum Laude."
+  },
+  {
+    "name": "Overwhelmed",
+    "type": "Debuff",
+    "description": "Kondisi prioritas tertinggi Bhumi yang terpicu saat akumulasi stack Burden meledak (peluang stack x 0.75% tiap babak baru). Bertahan selama 2 cycle penuh.",
+    "effect": "Kartu Adapt terkunci; seluruh cadangan energi ekstra (energyReserve) hangus menjadi 0; Stres minimal dikunci di angka 6; Energi maksimal dikunci di angka 4; Joy maksimal dikunci di angka 1; serta perolehan Pemahaman dan Progres dipotong -50%."
+  },
+  {
+    "name": "Conscious",
+    "type": "Buff",
+    "description": "Terpicu setelah menggunakan kartu Adapt jika nilai Stres Bhumi kurang dari 3 (bernilai 1 atau 2). Bertahan hingga cycle berakhir.",
+    "effect": "Meningkatkan seluruh perolehan Poin Pemahaman sebesar +15%."
+  },
+  {
+    "name": "Subconscious",
+    "type": "Buff",
+    "description": "Terpicu setelah menggunakan kartu Adapt jika nilai Stres Bhumi mencapai tepat 0. Bertahan hingga cycle berakhir.",
+    "effect": "Meningkatkan seluruh efek yang didapatkan (buff, debuff, Joy, Stres, Energi, Pemahaman, Progres) sebesar +20%."
+  },
+  {
+    "name": "Code Blue",
+    "type": "Debuff",
+    "description": "Terpicu otomatis saat Mahika mengumpulkan 5 stack Critical akibat kelelahan fisik puncak (Stres >= 10). Mengubah teks babak menjadi Code Blue.",
+    "effect": "Mengunci Energi dan Joy di angka 1; tangan dikosongkan (0 kartu) kecuali 50% peluang menarik kartu darurat Revival; reroll dilarang; +1 Stres pasif per babak; aksi istirahat hanya memicu Spaced Out; dan meng-override batas akhir streak Burnout."
+  },
+  {
+    "name": "Carpe Diem",
+    "type": "Buff",
+    "description": "Terpicu jika Rendra berhasil memenangkan taruhan kartu pada Sidang Malam The Court. Bertahan selama 1 cycle penuh berikutnya.",
+    "effect": "Energi tak terbatas (dikunci di angka 10); peningkatan Joy berlipat ganda 2x; perolehan progres menciprat (splash) +30% ke 2 tugas acak lain; perolehan pemahaman menciprat (splash) +50% ke 4 matkul lain; Beban Mental menjadi 0; dan stack Devil dijeda."
+  },
+  {
+    "name": "Judgement",
+    "type": "Debuff",
+    "description": "Terpicu jika Rendra kalah taruhan atau terkena vonis The Devil pada Sidang Malam The Court. Bertahan selama 1 cycle penuh berikutnya.",
+    "effect": "Energi langsung menjadi 0 di babak Pagi; regenerasi Energi dan Joy dipotong -50%; penambahan Stres berlipat ganda 2x (+100%); perolehan Pemahaman dan Progres dipotong -70%; dan stack Devil dijeda."
+  },
+  {
+    "name": "AI Catastrophic Crash",
+    "type": "Debuff",
+    "description": "Terpicu akibat akumulasi driftRisk bot AI otonom Rasheed (5% peluang akumulatif saat drift memburuk). Server AI lokal mati total.",
+    "effect": "Slot AI otonom non-aktif; Rasheed wajib menyelesaikan 1 papan puzzle Sudoku 6x6 (dengan bantuan maksimal 3x debugger hints); proses debug memakan waktu 1 cycle penuh (4 babak terlewati seketika, dihitung bolos bila ada jadwal kuliah aktif)."
+  },
+  {
+    "name": "Studio Charrette",
+    "type": "Mekanik Khusus",
+    "description": "Terpicu otomatis sepanjang hari pada cycle terakhir setiap chapter (Cycle 4, 8, 12, 16) untuk Nindya. Tag babak berganti menjadi Studio.",
+    "effect": "Bebas dari jadwal perkuliahan tatap muka; seluruh kartu teknik belajar berbiaya 0 Energi dan memberikan bonus +40% Progres pengerjaan; dilarang mengambil aksi istirahat seharian; memicu Studio Hangover di keesokan paginya."
+  },
+  {
+    "name": "Studio Hangover",
+    "type": "Debuff",
+    "description": "Terpicu pada babak Pagi setelah menyelesaikan hari karantina Studio Charrette pada Nindya. Bertahan sepanjang babak Pagi.",
+    "effect": "Energi awal dikunci di angka 2 dan Joy berkurang -2 akibat kelelahan fisik pasca-karantina studio semalaman."
+  },
+  {
+    "name": "Drafting Fatigue",
+    "type": "Debuff",
+    "description": "Terpicu jika Stres Nindya >= 8 saat Beban Mental >= 6. Bertahan selama 2 babak berturut-turut.",
+    "effect": "Kram motorik tangan menggambar: jumlah opsi kartu teknik di tangan dibatasi hanya 2 kartu saja per babak."
+  },
+  {
+    "name": "Reagen Kimia Aktif",
+    "type": "Buff",
+    "description": "Terpicu di awal Chapter (Cycle 1, 5, 9, 13) saat Pia meracik trifecta 3 botol reagen laboratorium ([H⁺], [OH⁻], [Cat]). Bertahan selama 1 Chapter (4 Cycle).",
+    "effect": "Mengaktifkan 1 dari 10 reaksi stoikiometri kimia riil bahasa Inggris (Piranha Solution, Phosphate-Buffered Saline, Ziegler-Natta Polymerization, Acidic Titration Curve, Fischer Esterification, Alkaline Buffer Salt, Hydroxide Flocculation, Grignard Reagent Synthesis, Fractional Crystallization, Le Chatelier's Dynamic Equilibrium)."
+  }
+]

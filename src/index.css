@@ -1,0 +1,953 @@
+@import "tailwindcss";
+
+@theme {
+  /* School Notebook & Paper Canvas */
+  --color-paper-white:       #ffffff;
+  --color-paper-cream:       #fcf8f0;
+  --color-paper-warm:        #f5ede0;
+  --color-paper-card:        #ede2d1;
+
+  /* Wood, Leather, Umber & Coffee */
+  --color-coffee-dark:       #241711;
+  --color-coffee-umber:      #362217;
+  --color-coffee-roast:      #4a3325;
+  --color-leather-cedar:     #8b5235;
+  --color-peanut-tan:        #c99865;
+  --color-peanut-light:      #dfc4a4;
+  --color-mahogany:          #541e12;
+
+  /* Ink & Typography */
+  --color-ink:               #241711;   /* teks utama gelap kontras tinggi */
+  --color-ink-muted:         #6b5446;   /* teks sekunder coklat kopi */
+  --color-ink-subtle:        #9e8778;   /* teks pendukung */
+  --color-ink-light:         #fcf8f0;   /* teks putih/krem di atas latar gelap */
+
+  /* Backwards-compatibility aliases for seamless refactor */
+  --color-blue-abyss:        #241711;
+  --color-blue-deep:         #362217;
+  --color-blue-core:         #8b5235;
+  --color-blue-sky:          #c99865;
+  --color-blue-ice:          #f5ede0;
+
+  /* Warm Earth Accents */
+  --color-accent-orange:     #b85d19;
+  --color-accent-amber:      #c97d26;
+  --color-accent-yellow:     #df9f32;
+
+  /* Clean Paper Panel Tokens */
+  --color-glass-tint:        #fcf8f0;
+  --color-glass-tint-strong: #f5ede0;
+  --color-glass-edge:        #4a3325;
+  --color-glass-edge-soft:   #c99865;
+
+  /* Academic Highlighter & Ink (Stats In-Game Kanonik) */
+  --color-energy:            #5170FF;   /* 🔵 Biru (Sama dengan kartu) */
+  --color-joy:               #F0E714;   /* 🟡 Kuning (Sama dengan kartu) */
+  --color-stress:            #FF3600;   /* 🔴 Merah (Sama dengan kartu) */
+  --color-understanding:     #FF976A;   /* 🟠 Oranye Salmón (saat belum 100%) */
+  --color-progress:          #FF73FE;   /* 🟣 Pink Magenta (saat belum 100%) */
+  --color-stat-complete:     #16A34A;   /* 🟢 Hijau Tuntas (saat 100%) */
+  --color-burden:            #6b21a8;   /* Ungu Plum Kayu Gelap */
+
+  /* Frame & Stamp Tingkat Kartu (Biasa, Langka, Epik, Paripurna) */
+  --color-tier-biasa:           #78716c;   /* Biasa (Stone Netral) */
+  --color-tier-langka:          #2563eb;   /* Langka (Biru Safir) */
+  --color-tier-epik:            #9333ea;   /* Epik (Ungu Amethyst) */
+  --color-tier-paripurna:       #d97706;   /* Paripurna (Emas Amber) */
+
+  --color-rarity-tinggi:        var(--color-tier-biasa);
+  --color-rarity-sedang:        var(--color-tier-langka);
+  --color-rarity-rendah:        var(--color-tier-epik);
+  --color-rarity-sangat-rendah: var(--color-tier-paripurna);
+
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans", "Microsoft YaHei", "Yu Gothic UI", Meiryo, sans-serif;
+  --font-mono: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans", "Microsoft YaHei", "Yu Gothic UI", Meiryo, sans-serif;
+}
+
+@utility glass {
+  background-color: var(--color-paper-cream);
+  border: 1.5px solid var(--color-coffee-roast);
+  color: var(--color-ink);
+}
+
+@utility glass-strong {
+  background-color: var(--color-paper-warm);
+  border: 2px solid var(--color-coffee-umber);
+  color: var(--color-ink);
+}
+
+@utility gpu-accel {
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+@utility glass-accent {
+  background-color: var(--color-peanut-tan);
+  border: 1.5px solid var(--color-coffee-umber);
+  color: var(--color-coffee-dark);
+}
+
+@utility glass-primary {
+  background-color: var(--color-coffee-roast);
+  border: 1.5px solid var(--color-coffee-umber);
+  color: var(--color-paper-cream);
+}
+
+@utility flat-paper {
+  background-color: var(--color-paper-cream);
+  border: 1.5px solid var(--color-coffee-roast);
+  color: var(--color-ink);
+}
+
+@utility flat-sheen {
+  position: relative;
+  overflow: hidden;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-color: rgba(255, 255, 255, 0.16);
+    opacity: 0;
+    transition: opacity 150ms ease-out;
+  }
+  &:hover::after {
+    opacity: 1;
+  }
+}
+
+@utility sheen {
+  position: relative;
+  overflow: hidden;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-color: rgba(255, 255, 255, 0.16);
+    opacity: 0;
+    transition: opacity 150ms ease-out;
+  }
+  &:hover::before {
+    opacity: 1;
+  }
+}
+
+/* Subtle Notebook Mascot Floating Idle */
+@keyframes mascotFloatGentle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.mascot-floating {
+  animation: mascotFloatGentle 6s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Subtle Plaque Breathing */
+@keyframes logoFloatSubtle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -3px, 0);
+  }
+}
+
+.logo-floating {
+  animation: logoFloatSubtle 7s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* CodePen Falling Leaves Animation (Aaron Griffin @uurrnn /pen/WNLVdN) */
+#leaves {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 10;
+}
+
+#leaves i {
+  display: inline-block;
+  position: absolute;
+  top: -80px;
+  pointer-events: none;
+  border-radius: 5% 40% 70%;
+  box-shadow: inset 0px 0px 2px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  will-change: transform, opacity;
+}
+
+#leaves i::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 45%;
+  width: 1px;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.15);
+  transform: rotate(15deg);
+}
+
+@keyframes leafFalling1 {
+  0% {
+    transform: translate3d(240px, -60px, 0) rotate(0deg) skew(20deg);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(-320px, 1180px, 0) rotate(380deg) skew(20deg);
+    opacity: 0;
+  }
+}
+
+@keyframes leafFalling2 {
+  0% {
+    transform: translate3d(120px, -60px, 0) rotate(90deg) skew(15deg);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(-380px, 1180px, 0) rotate(480deg) skew(15deg);
+    opacity: 0;
+  }
+}
+
+@keyframes leafFalling3 {
+  0% {
+    transform: translate3d(40px, -60px, 0) rotate(-20deg) skew(25deg);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(-220px, 1180px, 0) rotate(320deg) skew(25deg);
+    opacity: 0;
+  }
+}
+
+.campus-leaf {
+  position: absolute;
+  top: -30px;
+  pointer-events: none;
+  animation-name: leafFalling1;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-blue-abyss);
+  color: var(--color-ink);
+  user-select: none;
+  overflow: hidden;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Zero-Latency Mobile Touch & Tap Polish */
+button, [role="button"], a, input, select, textarea {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Custom Student Notebook Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-paper-card);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-coffee-roast);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-coffee-umber);
+}
+
+/* Custom Driver.js Student Notebook Popover */
+.driver-popover.crystal-driver-popover {
+  background-color: var(--color-paper-cream) !important;
+  border: 2px solid var(--color-coffee-umber) !important;
+  border-radius: 14px !important;
+  color: var(--color-ink) !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  padding: 22px 26px !important;
+  max-width: 580px !important;
+  z-index: 1000000000 !important;
+}
+
+.driver-popover.crystal-driver-popover .driver-popover-title {
+  font-size: 19px !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.04em !important;
+  color: var(--color-coffee-umber) !important;
+  text-transform: uppercase !important;
+  display: block !important;
+}
+
+.driver-popover.crystal-driver-popover .driver-popover-description {
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  line-height: 1.6 !important;
+  color: var(--color-ink-muted) !important;
+  margin-top: 10px !important;
+}
+
+.driver-popover.crystal-driver-popover .driver-popover-progress-text {
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  color: var(--color-leather-cedar) !important;
+}
+
+.driver-popover.crystal-driver-popover .driver-popover-footer {
+  margin-top: 18px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+
+.driver-popover.crystal-driver-popover .driver-popover-footer button {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 800 !important;
+  border-radius: 8px !important;
+  padding: 8px 18px !important;
+  transition: all 0.15s ease !important;
+  cursor: pointer !important;
+  text-shadow: none !important;
+}
+
+.driver-popover.crystal-driver-popover .driver-popover-next-btn,
+.driver-popover.crystal-driver-popover .driver-popover-done-btn {
+  background-color: var(--color-coffee-roast) !important;
+  color: var(--color-paper-cream) !important;
+  border: 1.5px solid var(--color-coffee-umber) !important;
+}
+
+.driver-popover.crystal-driver-popover .driver-popover-next-btn:hover,
+.driver-popover.crystal-driver-popover .driver-popover-done-btn:hover {
+  background-color: var(--color-coffee-umber) !important;
+}
+
+.driver-popover.crystal-driver-popover .driver-popover-prev-btn {
+  background-color: var(--color-paper-card) !important;
+  color: var(--color-ink-muted) !important;
+  border: 1.5px solid var(--color-coffee-roast) !important;
+}
+
+.driver-popover.crystal-driver-popover .driver-popover-prev-btn:hover {
+  background-color: var(--color-paper-warm) !important;
+  color: var(--color-ink) !important;
+}
+
+.driver-popover.crystal-driver-popover .driver-popover-close-btn {
+  color: var(--color-ink-muted) !important;
+  transition: color 0.15s ease !important;
+}
+
+.driver-popover.crystal-driver-popover .driver-popover-close-btn:hover {
+  color: var(--color-ink) !important;
+}
+
+.driver-popover.crystal-driver-popover .driver-popover-arrow-side-top {
+  border-top-color: var(--color-coffee-umber) !important;
+}
+.driver-popover.crystal-driver-popover .driver-popover-arrow-side-bottom {
+  border-bottom-color: var(--color-coffee-umber) !important;
+}
+.driver-popover.crystal-driver-popover .driver-popover-arrow-side-left {
+  border-left-color: var(--color-coffee-umber) !important;
+}
+.driver-popover.crystal-driver-popover .driver-popover-arrow-side-right {
+  border-right-color: var(--color-coffee-umber) !important;
+}
+
+/* Interactive tutorial sandbox: hide driver footer navigation buttons so only real game action is clickable */
+.driver-popover.interactive-step-popover .driver-popover-footer {
+  display: none !important;
+}
+
+/* Mobile & Compact Viewport Scaling for Driver.js Popover (e.g. 814x366 landscape) */
+@media (max-height: 540px), (max-width: 960px) {
+  .driver-popover.crystal-driver-popover {
+    max-width: min(340px, 46vw) !important;
+    min-width: 220px !important;
+    padding: 10px 14px !important;
+    border-radius: 10px !important;
+    border-width: 2px !important;
+  }
+  .driver-popover.crystal-driver-popover .driver-popover-title {
+    font-size: 13px !important;
+    line-height: 1.25 !important;
+    padding-right: 16px !important;
+  }
+  .driver-popover.crystal-driver-popover .driver-popover-description {
+    font-size: 11.5px !important;
+    line-height: 1.4 !important;
+    margin-top: 5px !important;
+  }
+  .driver-popover.crystal-driver-popover .driver-popover-progress-text {
+    font-size: 10.5px !important;
+  }
+  .driver-popover.crystal-driver-popover .driver-popover-footer {
+    margin-top: 8px !important;
+    gap: 6px !important;
+  }
+  .driver-popover.crystal-driver-popover .driver-popover-footer button {
+    font-size: 11px !important;
+    padding: 4px 10px !important;
+    border-radius: 6px !important;
+  }
+  .driver-popover.crystal-driver-popover .driver-popover-close-btn {
+    width: 20px !important;
+    height: 20px !important;
+    font-size: 14px !important;
+  }
+}
+
+/* Flat Caution / Police-Line Hazard Border Strips (0% blur/glow, GPU light) */
+.hazard-police-stripe {
+  background: repeating-linear-gradient(
+    -45deg,
+    #DC2626 0px,
+    #DC2626 14px,
+    #FACC15 14px,
+    #FACC15 28px
+  );
+}
+
+.hazard-caution-stripe {
+  background: repeating-linear-gradient(
+    -45deg,
+    #D97706 0px,
+    #D97706 14px,
+    #FEF3C7 14px,
+    #FEF3C7 28px
+  );
+}
+
+/* Prevent accidental click-through on game desk elements during driver.js walkthrough */
+body.driver-active:not(.driver-interactive-sandbox) #tutorial-hand-cards,
+body.driver-active:not(.driver-interactive-sandbox) #tutorial-quick-actions,
+body.driver-active:not(.driver-interactive-sandbox) #tutorial-active-tasks,
+body.driver-active:not(.driver-interactive-sandbox) #tutorial-edge-dock,
+body.driver-active:not(.driver-interactive-sandbox) #tutorial-pin-slots,
+body.driver-active:not(.driver-interactive-sandbox) #tutorial-dossier-launcher {
+  pointer-events: none !important;
+}
+
+/* Notebook Custom Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #EADBCE;
+  border-radius: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #CBB59D;
+  border-radius: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #8C6D53;
+}
+
+/* Zero-scroll viewport lock to prevent horizontal / vertical stage shifting */
+html, body, #root, #stage-viewport-container, #stage-viewport-wrapper, #game-stage {
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+  touch-action: manipulation;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+}
+
+/* Safe area padding utilities for notched mobile devices */
+.safe-area-container {
+  padding-left: max(16px, env(safe-area-inset-left));
+  padding-right: max(16px, env(safe-area-inset-right));
+  padding-top: max(8px, env(safe-area-inset-top));
+  padding-bottom: max(8px, env(safe-area-inset-bottom));
+}
+
+/* Touchscreen & Mobile Ergonomics */
+@media (pointer: coarse) {
+  .keyboard-shortcut-badge {
+    display: none !important;
+  }
+}
+
+/* ========================================================= */
+/* Dynamic Stat Breathing Pulse (WYSIWYG Feedback)          */
+/* 1.8s soft oscillation between identity color and buff/debuff */
+/* ========================================================= */
+@keyframes stat-pulse-buff {
+  0%, 100% {
+    color: #16a34a;
+    transform: scale(1);
+  }
+  50% {
+    color: var(--stat-base-color, #16a34a);
+    transform: scale(1.08);
+  }
+}
+
+@keyframes stat-pulse-debuff {
+  0%, 100% {
+    color: #ff3600;
+    transform: scale(1);
+  }
+  50% {
+    color: var(--stat-base-color, #ff3600);
+    transform: scale(0.94);
+  }
+}
+
+.stat-pulse-buff {
+  animation: stat-pulse-buff 1.8s ease-in-out infinite;
+  display: inline-block;
+  will-change: transform, color;
+}
+
+.stat-pulse-debuff {
+  animation: stat-pulse-debuff 1.8s ease-in-out infinite;
+  display: inline-block;
+  will-change: transform, color;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stat-pulse-buff,
+  .stat-pulse-debuff,
+  .ember-radial,
+  .demon-backlight,
+  .campus-leaf-shape,
+  .emerald-backlight,
+  .cyan-sheen,
+  .cyan-twinkle,
+  .gold-sheen,
+  .gold-twinkle,
+  .gold-backlight {
+    animation: none !important;
+  }
+}
+
+/* User Setting: Reduced Motion override (Mematikan animasi CSS & partikel aura) */
+html.reduced-motion .stat-pulse-buff,
+html.reduced-motion .stat-pulse-debuff,
+html.reduced-motion .ember-radial,
+html.reduced-motion .demon-backlight,
+html.reduced-motion .campus-leaf-shape,
+html.reduced-motion .emerald-backlight,
+html.reduced-motion .cyan-sheen,
+html.reduced-motion .cyan-twinkle,
+html.reduced-motion .gold-sheen,
+html.reduced-motion .gold-twinkle,
+html.reduced-motion .gold-backlight,
+html.reduced-motion .animate-pulse,
+html.reduced-motion .animate-bounce,
+html.reduced-motion .animate-ping {
+  animation: none !important;
+}
+
+html.reduced-motion * {
+  transition-duration: 0.05s !important;
+}
+
+/* User Setting: High Contrast Mode */
+html.high-contrast {
+  filter: contrast(1.18) saturate(1.1);
+}
+
+/* User Setting: Text Scale 4-Tier (Kecil: 92%, Normal: 100%, Besar: 108%, Ekstra: 116%) */
+html.text-scale-small {
+  font-size: 92%;
+}
+html.text-scale-normal {
+  font-size: 100%;
+}
+html.text-scale-large {
+  font-size: 108%;
+}
+html.text-scale-extra {
+  font-size: 116%;
+}
+
+/* ======================================================== */
+/* In-Game Exclusive Card Visual Auras & Particles (GPU)   */
+/* Pure CSS hardware-composited, zero CPU tick/re-renders   */
+/* ======================================================== */
+
+/* 1. Rendra: Radial Ash & Ember Particles */
+@keyframes emberRadialDrift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.4);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.95;
+  }
+  75% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate3d(var(--drift-x, 20px), var(--drift-y, -140px), 0) scale(1.2);
+    opacity: 0;
+  }
+}
+
+@keyframes demonBacklightPulse {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.05);
+  }
+}
+
+.ember-radial {
+  animation: emberRadialDrift var(--dur, 2.8s) cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+  animation-delay: var(--delay, 0s);
+  will-change: transform, opacity;
+}
+
+.demon-backlight {
+  animation: demonBacklightPulse var(--pulse-dur, 2.4s) ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* 2. Bhumi: Multi-Layer Campus Leaves */
+@keyframes leafFloatDrift {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(var(--rot-start, 0deg)) scale(0.65);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.95;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(var(--leaf-x, -40px), var(--leaf-y, 160px), 0) rotate(var(--rot-end, 180deg)) scale(1.05);
+    opacity: 0;
+  }
+}
+
+@keyframes emeraldBacklightPulse {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(0.97);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.03);
+  }
+}
+
+.campus-leaf-shape {
+  display: inline-block;
+  border-radius: 5% 40% 70%;
+  box-shadow: inset 0px 0px 3px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  position: absolute;
+  animation: leafFloatDrift var(--leaf-dur, 4.2s) cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  animation-delay: var(--leaf-delay, 0s);
+  will-change: transform, opacity;
+}
+
+.campus-leaf-shape::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 45%;
+  width: 1px;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.15);
+  transform: rotate(15deg);
+}
+
+.emerald-backlight {
+  animation: emeraldBacklightPulse var(--pulse-dur, 3.2s) ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* 3. Mahika: Front Surface Cyan-White Diamond Shimmer */
+@keyframes cyanSheenSweep {
+  0% {
+    transform: translate3d(-180%, -180%, 0) rotate(25deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  45% {
+    transform: translate3d(180%, 180%, 0) rotate(25deg);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(180%, 180%, 0) rotate(25deg);
+    opacity: 0;
+  }
+}
+
+@keyframes twinkleCyanStar {
+  0%, 100% {
+    transform: scale(0) rotate(0deg);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.25) rotate(90deg);
+    opacity: 1;
+  }
+}
+
+.cyan-sheen {
+  animation: cyanSheenSweep var(--cyan-speed, 3.2s) cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.cyan-twinkle {
+  animation: twinkleCyanStar var(--twinkle-dur, 2.0s) ease-in-out infinite;
+  animation-delay: var(--twinkle-delay, 0s);
+  will-change: transform, opacity;
+}
+
+/* 4. Fabian: Front Surface True Metallic Gold Luster */
+@keyframes goldSheenSweep {
+  0% {
+    transform: translate3d(-180%, -180%, 0) rotate(25deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  45% {
+    transform: translate3d(180%, 180%, 0) rotate(25deg);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(180%, 180%, 0) rotate(25deg);
+    opacity: 0;
+  }
+}
+
+@keyframes twinkleGoldStar {
+  0%, 100% {
+    transform: scale(0) rotate(0deg);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.3) rotate(90deg);
+    opacity: 1;
+  }
+}
+
+@keyframes goldBacklightPulse {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.04);
+  }
+}
+
+.gold-sheen {
+  animation: goldSheenSweep var(--gold-speed, 3.0s) cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.gold-twinkle {
+  animation: twinkleGoldStar var(--gold-star-dur, 2.2s) ease-in-out infinite;
+  animation-delay: var(--gold-star-delay, 0s);
+  will-change: transform, opacity;
+}
+
+.gold-backlight {
+  animation: goldBacklightPulse var(--pulse-dur, 2.6s) ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* 5. Senja Negative Thoughts: Gloomy Black-White-Yellow Aura & Monochrome Bling */
+@keyframes senjaGloomPulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes senjaMonoBlingLight {
+  0%, 100% {
+    transform: scale(0) rotate(0deg);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.3) rotate(90deg);
+    opacity: 1;
+  }
+}
+
+@keyframes senjaMonoBlingDark {
+  0%, 100% {
+    transform: scale(0) rotate(0deg);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.35) rotate(-90deg);
+    opacity: 0.95;
+  }
+}
+
+@keyframes senjaNostalgiaGlow {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+}
+
+.senja-gloom-backlight {
+  animation: senjaGloomPulse var(--pulse-dur, 2.8s) ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.senja-bling-light {
+  animation: senjaMonoBlingLight var(--bling-dur, 2.1s) ease-in-out infinite;
+  animation-delay: var(--bling-delay, 0s);
+  will-change: transform, opacity;
+}
+
+.senja-bling-dark {
+  animation: senjaMonoBlingDark var(--bling-dur, 2.4s) ease-in-out infinite;
+  animation-delay: var(--bling-delay, 0s);
+  will-change: transform, opacity;
+}
+
+.senja-nostalgia-glow {
+  animation: senjaNostalgiaGlow 1.5s ease-in-out infinite;
+  will-change: transform, box-shadow;
+}
+
+@keyframes senjaAperturePulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(0.955);
+    opacity: 1;
+  }
+}
+
+.senja-aperture-clamp {
+  animation: senjaAperturePulse 1.6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes senjaReelSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+.senja-reel-spin {
+  animation: senjaReelSpin 9s linear infinite;
+  will-change: transform;
+}
+
+@keyframes statChromaticRainbow {
+  0%   { background-color: #F43F5E; border-color: #BE123C; }
+  16%  { background-color: #F97316; border-color: #C2410C; }
+  33%  { background-color: #EAB308; border-color: #A16207; }
+  50%  { background-color: #10B981; border-color: #047857; }
+  66%  { background-color: #06B6D4; border-color: #0E7490; }
+  83%  { background-color: #6366F1; border-color: #4338CA; }
+  100% { background-color: #EC4899; border-color: #9D174D; }
+}
+
+.stat-chromatic-segment {
+  border-width: 1px;
+  border-style: solid;
+  animation: statChromaticRainbow 2.2s linear infinite;
+  animation-delay: calc(var(--seg-idx, 0) * -0.22s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stat-chromatic-segment,
+  .senja-gloom-backlight,
+  .senja-bling-light,
+  .senja-bling-dark,
+  .senja-nostalgia-glow,
+  .senja-aperture-clamp,
+  .senja-reel-spin {
+    animation: none;
+  }
+}
+
+
+
+
+
+/* Expo Spotlight Tour Popover (School Utility & Student Notebook) */
+.jadwalin-expo-popover.driver-popover {
+  background-color: #FAF6EE;
+  color: #3D2614;
+  border: 2px solid #3D2614;
+  border-radius: 16px;
+  padding: 20px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  max-width: 380px;
+}
+.jadwalin-expo-popover .driver-popover-title {
+  font-size: 18px;
+  font-weight: 900;
+  color: #3D2614;
+}
+.jadwalin-expo-popover .driver-popover-description {
+  font-size: 15px;
+  font-weight: 500;
+  color: #5C3D24;
+  line-height: 1.5;
+}
+.jadwalin-expo-popover .driver-popover-next-btn,
+.jadwalin-expo-popover .driver-popover-prev-btn {
+  background-color: #3D2614;
+  color: #FAF6EE;
+  border: none;
+  border-radius: 10px;
+  font-weight: 800;
+  font-size: 14px;
+  padding: 8px 16px;
+  text-shadow: none;
+}
+.jadwalin-expo-popover .driver-popover-prev-btn {
+  background-color: #EADBCE;
+  color: #3D2614;
+}

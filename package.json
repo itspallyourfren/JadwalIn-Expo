@@ -1,0 +1,35 @@
+{
+  "name": "jadwalin-expo",
+  "private": true,
+  "version": "1.0.0-expo",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5174",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --port 4174",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "deploy:pages": "npm run build && npx wrangler pages deploy ./dist --project-name=jadwalin-expo --branch=main"
+  },
+  "dependencies": {
+    "driver.js": "^1.10.1",
+    "framer-motion": "^12.4.7",
+    "lucide-react": "^1.56.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "uisfx": "^0.4.0",
+    "zustand": "^5.0.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.9",
+    "@types/node": "^22.13.5",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tailwindcss": "^4.0.9",
+    "tsx": "^4.19.3",
+    "typescript": "~5.7.3",
+    "vite": "^6.2.0",
+    "vitest": "^3.0.7"
+  }
+}

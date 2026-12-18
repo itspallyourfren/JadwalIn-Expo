@@ -1,0 +1,446 @@
+{
+  "TEK_01": {
+    "realDefinition": "An interval-based time management method utilizing a physical timer: 25 minutes of single-task focus without distractions, interspersed with 5-minute short breaks, and a 15-30 minute long break after completing 4 consecutive cycles.",
+    "cognitiveMechanism": "Mitigates 'time anxiety' (anxiety stemming from abstract perceptions of time) and conserves prefrontal cortex energy. Regular breaks prevent mental adenosine accumulation, sustaining attentional stamina without triggering sudden cognitive fatigue.",
+    "practicalApplication": "Setting a 25-minute timer dedicated solely to reading and summarizing a single academic journal article without checking social media or messaging apps, followed by a 5-minute walk and glass of water before starting the next block.",
+    "gameplayContext": "Awards percentage-scaled Course Comprehension points and maintains a stable task completion rhythm without draining excess stamina."
+  },
+  "TEK_02": {
+    "realDefinition": "A cognitive partitioning strategy that deconstructs an intimidating project into compact, discrete, and easily executable sub-tasks.",
+    "cognitiveMechanism": "Respects human working memory limitations (Miller's Law / Cowan's working memory model). Breaking down overwhelming ambiguity into clear actionable micro-goals lowers executive initiation thresholds and relieves amygdala threat responses.",
+    "practicalApplication": "Instead of writing 'Finish 30-page research paper', breaking it down into: 'Outline section headers', 'Find 3 empirical references', and 'Draft introduction methodology'.",
+    "gameplayContext": "Partitions 1 active table task into 3 manageable chunks requiring only 1/3 progress each, directly mitigating mental burden."
+  },
+  "TEK_03": {
+    "realDefinition": "A behavioral commitment device pairing a high-discipline task (such as academic studying) with an immediate, high-dopamine indulgence that is only accessed during task execution.",
+    "cognitiveMechanism": "Overcomes hyperbolic discounting (present bias) by coupling distant future rewards with immediate gratification, transforming a dreaded chore into an anticipated activity.",
+    "practicalApplication": "Only drinking your favorite specialty iced latte or listening to a thrilling mystery podcast audiobook while actively drafting statistical assignment reports.",
+    "gameplayContext": "Immediately boosts Joy and reduces Stress while granting temporary immunity to Joy depletion during study sessions."
+  },
+  "TEK_04": {
+    "realDefinition": "A cognitive phenomenon where uncompleted or interrupted tasks create persistent intrusive memory tension, being recalled up to 90% better than completed tasks.",
+    "cognitiveMechanism": "Unresolved goals maintain active cognitive activation in working memory, generating mental friction that urges closure and cognitive resolution.",
+    "practicalApplication": "Opening an essay document and writing just two incomplete sentences before heading to lunch, letting the subconscious mind draft the arguments in the background.",
+    "gameplayContext": "Ignites curiosity: if Course Comprehension is under 30 points, immediately awards a massive +20 Comprehension surge."
+  },
+  "TEK_05": {
+    "realDefinition": "A daily consistency routine centered on marking a large wall calendar with a red X every day a streak goal is achieved, adhering to one strict rule: never break the chain.",
+    "cognitiveMechanism": "Harnesses visual progress feedback and loss aversion (the psychological reluctance to forfeit accumulated effort). Focus shifts from distant future milestones to guarding the unbroken streak.",
+    "practicalApplication": "Committing to writing at least 200 analytical words every day and ticking off the desk planner calendar; motivation shifts from 'finishing the thesis' to 'keeping the red X streak intact'.",
+    "gameplayContext": "Builds compounding momentum: task progress escalates progressively when played consecutively."
+  },
+  "TEK_06": {
+    "realDefinition": "An anti-perfectionism heuristic stipulating that achieving 85% of optimal quality yields maximum long-term efficiency while avoiding diminishing returns and paralyzing anxiety.",
+    "cognitiveMechanism": "Counters diminishing marginal utility and catastrophic perfectionism. The final 15% of perfection often consumes 85% of total emotional and temporal bandwidth without meaningful grade differentiation.",
+    "practicalApplication": "Submitting a polished, coherent course essay with minor formatting blemishes rather than staying awake all night obsessing over redundant phrasing.",
+    "gameplayContext": "Enables immediate clutch submission once a task reaches 85% progress, treating it as 100% complete.",
+    "creator": "Robert Wilson et al. & Carl Lewis"
+  },
+  "TEK_07": {
+    "realDefinition": "An irrevocable pre-commitment binding current decisions to future actions, preemptively eliminating future temptations through self-imposed constraints or social costs.",
+    "cognitiveMechanism": "Counters present bias and temporal inconsistency by restructuring future choice architecture so that backtracking carries unacceptable immediate penalties.",
+    "practicalApplication": "Giving your smartphone and entertainment passwords to your study partner with instructions to only return them after your complete draft is uploaded.",
+    "gameplayContext": "Multiplies all task progress achieved during the high-stakes Night phase by 2.5x."
+  },
+  "TEK_08": {
+    "realDefinition": "A cognitive initiation protocol committing to work on a dreaded assignment for exactly 10 minutes, after which you retain full permission to quit.",
+    "cognitiveMechanism": "Minimizes initial psychological resistance and cognitive activation energy. In over 80% of cases, the brain transitions into task momentum once the baseline inertia is broken.",
+    "practicalApplication": "Opening a complicated accounting spreadsheet with the mental agreement: 'I will just organize cells for 10 minutes; if I still hate it, I can walk away.'",
+    "gameplayContext": "Acts as a slump-breaker, offering a 50% chance for a massive progress injection or instant comprehension boost.",
+    "originYear": "1970s"
+  },
+  "TEK_09": {
+    "realDefinition": "A morning prioritization principle dictating that the most demanding, ambiguous, or intimidating task must be tackled first before any minor errands.",
+    "cognitiveMechanism": "Capitalizes on peak morning prefrontal willpower and cortisol rhythms before decision fatigue and cognitive depletion accumulate throughout the day.",
+    "practicalApplication": "Writing the difficult statistical results section at 8:00 AM before opening emails, student group chats, or lecture announcements.",
+    "gameplayContext": "Awards high bonus progress and stress reduction when clearing fresh, untouched assignments early in the day."
+  },
+  "TEK_10": {
+    "realDefinition": "The 80/20 rule asserting that roughly 80% of outcomes result from 20% of critical inputs or high-leverage concepts.",
+    "cognitiveMechanism": "Prioritizes conceptual core foundations over peripheral trivia, optimizing cognitive load and accelerating associative network integration in long-term memory.",
+    "practicalApplication": "Identifying the 5 fundamental overarching theories that govern the entire semester examination instead of memorizing 200 peripheral lecture slides.",
+    "gameplayContext": "Substantially boosts Course Comprehension if current subject understanding is below 80 points."
+  },
+  "TEK_11": {
+    "realDefinition": "A structured daily task allocation limiting daily output to exactly 1 major project, 3 medium assignments, and 5 small administrative chores.",
+    "cognitiveMechanism": "Imposes realistic capacity budgeting, preventing overcommitment and mitigating the planning fallacy (Kahneman & Tversky).",
+    "practicalApplication": "Planning today around: 1 literature review chapter (Major), 3 lecture reading summaries (Medium), and 5 brief emails/quizzes (Small).",
+    "gameplayContext": "Streamlines pending workloads and raises overall study efficiency across the phase."
+  },
+  "TEK_12": {
+    "realDefinition": "A calendar scheduling methodology dedicating discrete, non-overlapping blocks of uninterrupted time exclusively to specific academic pursuits.",
+    "cognitiveMechanism": "Eliminates attention residue (the cognitive penalty of context-switching between fragmented activities described by Sophie Leroy).",
+    "practicalApplication": "Scheduling an unmovable calendar event from 10:00 to 12:00 labeled 'Pure Biostatistics Lab Analysis', putting all devices in Do Not Disturb.",
+    "gameplayContext": "Awards compounding progress bonuses for consecutive study techniques executed within protected focus blocks."
+  },
+  "TEK_13": {
+    "realDefinition": "A scientifically validated mental contrasting framework combining positive outcome visualization with realistic inner obstacle planning (Wish, Outcome, Obstacle, Plan).",
+    "cognitiveMechanism": "Bridges goal intent with non-conscious execution routines through if-then cognitive wiring, bypassing naive optimism.",
+    "practicalApplication": "Wish: Submit thesis chapter. Outcome: Immense relief. Obstacle: Phone scrolling in bed. Plan: Leave phone across the room before opening laptop.",
+    "gameplayContext": "Reduces stress and fortifies resilience against unforeseen negative campus events."
+  },
+  "TEK_14": {
+    "realDefinition": "A prospective hindsight strategy where a team or individual assumes a project has catastrophically failed in advance to systematically identify hidden vulnerabilities.",
+    "cognitiveMechanism": "Subverts confirmation bias and groupthink, stimulating critical threat-detection mechanisms without emotional defensiveness.",
+    "practicalApplication": "Asking yourself: 'It is submission day and our group presentation scored an F. What went wrong?' and discovering unverified citations before submission.",
+    "gameplayContext": "Safeguards assignment evaluation from grade deductions and raises academic grade minimums."
+  },
+  "TEK_15": {
+    "realDefinition": "A mental model acquisition method requiring the student to teach and explain a complex concept using plain, everyday language as if explaining it to a middle school student.",
+    "cognitiveMechanism": "Instantly exposes knowledge gaps and illusion of explanatory depth (Rozenblit & Keil), forcing deep semantic encoding.",
+    "practicalApplication": "Explaining how market supply and demand curves reach equilibrium using a simple fruit market metaphor without relying on technical economic jargon.",
+    "gameplayContext": "Converts 50% of current task progress directly into permanent Course Comprehension."
+  },
+  "TEK_16": {
+    "realDefinition": "A high-efficacy revision technique prioritizing active cognitive retrieval over passive rereading, reinforced through systematic self-testing flashcards.",
+    "cognitiveMechanism": "Triggers the testing effect (Roediger & Karpicke), strengthening neural retrieval pathways and reconsolidating memory traces in long-term storage.",
+    "practicalApplication": "Reviewing terminology cards by forcing yourself to recall definitions aloud before flipping the card over to verify.",
+    "gameplayContext": "Delivers an immediate comprehension test bonus with stamina-linked performance multipliers.",
+    "creator": "Hermann Ebbinghaus & John Dunlosky et al."
+  },
+  "TEK_17": {
+    "realDefinition": "A 5-step active reading system: Survey, Question, Read, Recite, and Review, designed to deeply digest complex academic literature.",
+    "cognitiveMechanism": "Converts passive textual consumption into goal-driven investigative inquiry, dramatically improving reading comprehension and retention.",
+    "practicalApplication": "Scanning section titles, formulating exam questions from each heading, actively reading to find answers, summarizing from memory, and doing a final review.",
+    "gameplayContext": "Demands stamina to yield an exceptionally high surge of deep Course Comprehension."
+  },
+  "TEK_18": {
+    "realDefinition": "A rapid recall revision strategy involving reading a subject module, hiding the text, and frantically writing down every remembered fact onto a blank page.",
+    "cognitiveMechanism": "Applies immediate retrieval stress to expose recall blind spots and consolidate conceptual schemas in long-term memory.",
+    "practicalApplication": "Studying cellular respiration for 15 minutes, closing the book, and scribbling all biochemical steps on paper from pure recall.",
+    "gameplayContext": "Rapidly extracts hidden knowledge and grants immediate comprehension spikes."
+  },
+  "TEK_19": {
+    "realDefinition": "A study schedule mixing different subjects or problem types within a single study session rather than practicing one topic in isolation.",
+    "cognitiveMechanism": "Fosters discrimination learning and flexible categorization, strengthening contextual adaptability and cognitive retrieval speed.",
+    "practicalApplication": "Alternating between calculus problems, microeconomic curves, and psychology terms in one study afternoon instead of 5 hours of pure calculus.",
+    "gameplayContext": "Grants progressive dual progress boosts when alternating across different academic course tasks."
+  },
+  "TEK_20": {
+    "realDefinition": "A tiered spaced-repetition card index system where cards are reviewed at expanding intervals based on the accuracy of each recall attempt.",
+    "cognitiveMechanism": "Optimizes memory consolidation by aligning reviews with the Ebbinghaus forgetting curve, maximizing memory durability with minimal reviews.",
+    "practicalApplication": "Reviewing difficult medical pathology cards every day, medium cards every 3 days, and mastered cards once every week.",
+    "gameplayContext": "Permanently discounts future stamina costs when studying the associated course."
+  },
+  "TEK_21": {
+    "realDefinition": "A radiant visual thinking tool organizing concepts hierarchically around a central idea using branches, keywords, colors, and spatial imagery.",
+    "cognitiveMechanism": "Leverages spatial memory and associative indexing across both cerebral hemispheres, fostering synthesis and holistic comprehension.",
+    "practicalApplication": "Drawing a colorful branch diagram mapping constitutional law precedents and connecting case outcomes on a wide sheet of paper.",
+    "gameplayContext": "Enhances conceptual clarity, granting comprehension points while trimming mental burden."
+  },
+  "TEK_22": {
+    "realDefinition": "A cognitive theory proposing that information processed through both visual and verbal channels simultaneously creates separate yet additive memory traces.",
+    "cognitiveMechanism": "Doubles retrieval pathways by integrating verbal working memory (phonological loop) with visual working memory (visuospatial sketchpad).",
+    "practicalApplication": "Pairing neuroanatomy textbook descriptions with hand-drawn structural sketches and labeled directional arrows.",
+    "gameplayContext": "Delivers balanced comprehension and progress gains across visual and practical lab courses."
+  },
+  "TEK_25": {
+    "realDefinition": "A 4-quadrant decision matrix categorizing tasks along two independent dimensions: Urgency (time sensitivity) and Importance (long-term strategic value).",
+    "cognitiveMechanism": "Disentangles emotional urgency from genuine importance, counteracting the mere urgency effect (Zhu, Bagchi, & Hock).",
+    "practicalApplication": "Focusing morning energy on drafting thesis proposals (Important, Not Urgent) before panicking over administrative reply forms (Urgent, Not Important).",
+    "gameplayContext": "Tunnels progress directly into top-priority tasks and clears trivial stress burdens."
+  },
+  "TEK_26": {
+    "realDefinition": "A psychological strategy where individuals harness their natural procrastination urge by placing challenging secondary tasks beneath an intimidating top priority.",
+    "cognitiveMechanism": "Rechannels avoidance energy productively by letting the student complete substantial secondary work as a pseudo-distraction from the main monster task.",
+    "practicalApplication": "Organizing citations, cleaning the desk, and completing minor lab reports as a way to avoid beginning the daunting final chapter draft.",
+    "gameplayContext": "Steadily chips away progress on secondary drawer tasks while dodging burnout on the main project."
+  },
+  "TEK_27": {
+    "realDefinition": "A workflow methodology transforming ambiguous creative or academic concepts into concrete 'Action Steps' that begin with an unambiguous action verb.",
+    "cognitiveMechanism": "Eliminates cognitive abstraction and executive paralysis by reducing complex deliberations into concrete behavioral commands.",
+    "practicalApplication": "Replacing 'Think about thesis topic' with 'Email Professor Harris asking for 3 recommended dataset links'.",
+    "gameplayContext": "Yields immediate task progress without requiring extensive prior understanding."
+  },
+  "TEK_28": {
+    "realDefinition": "A historic daily efficiency routine requiring the student to write down exactly 6 important tasks each evening and execute them strictly in order the following morning.",
+    "cognitiveMechanism": "Pre-emptively settles morning decision fatigue and executive indecision, establishing a clear behavioral trajectory before the day begins.",
+    "practicalApplication": "Leaving a numbered index card on your closed laptop at night listing tomorrow's 6 specific tasks in strict chronological order.",
+    "gameplayContext": "Grants free energy cost and bonus progress to your very first study card in the subsequent Morning phase."
+  },
+  "TEK_29": {
+    "realDefinition": "A psychological state of optimal experience and effortless absorption characterized by balanced challenge-to-skill ratios and total loss of self-consciousness.",
+    "cognitiveMechanism": "Induces transient hypofrontality, downregulating the default mode network (DMN) and silencing self-referential rumination and performance anxiety.",
+    "practicalApplication": "Entering 90 minutes of coding or mathematical proofs where environmental noise dissolves and progress flows uninterrupted.",
+    "gameplayContext": "Generates massive progress and comprehension while providing complete immunity to stress accumulation during the phase."
+  },
+  "TEK_30": {
+    "realDefinition": "An agile visual workflow board tracking tasks across explicit stages: To Do, In Progress, and Done, with strict limits on Work-In-Progress (WIP).",
+    "cognitiveMechanism": "Provides tangible visual progress feedback and externalizes working memory state, preventing cognitive overload from multitasking.",
+    "practicalApplication": "Moving sticky notes from 'Drafting' to 'Review' on a whiteboard, enforcing a rule of having no more than 2 active assignments on the desk.",
+    "gameplayContext": "Draws bonus cards whenever an active desk task reaches completion.",
+    "originYear": "1940s / 2010"
+  },
+  "TEK_31": {
+    "realDefinition": "A metacognitive initiation tool: counting down backwards '5-4-3-2-1' and physically moving into action before the brain can rationalize hesitation.",
+    "cognitiveMechanism": "Interrupts basal ganglia habit loops and shifts neural activation to the prefrontal cortex before emotional amygdala rationalizations take hold.",
+    "practicalApplication": "Counting down '5-4-3-2-1' and immediately opening your study binder and putting pen to paper without debating your mood.",
+    "gameplayContext": "Instantly kicks off a fresh untouched task with progress at zero stamina cost."
+  },
+  "TEK_32": {
+    "realDefinition": "A problem-solving technique where a student explains complex conceptual errors or bugs line-by-line to an inanimate object (like a yellow rubber duck).",
+    "cognitiveMechanism": "Forces verbalization and structured linear reconstruction of mental assumptions, highlighting conceptual discrepancies between belief and reality.",
+    "practicalApplication": "Explaining why a regression model output fails by vocalizing each variable definition out loud to a figurine on your desk.",
+    "gameplayContext": "Resolves frustrating task obstacles, transforming stress directly into valuable comprehension."
+  },
+  "TEK_33": {
+    "realDefinition": "An individual chronobiological assessment identifying personal daily circadian peaks in alertness, cognitive processing power, and physical energy.",
+    "cognitiveMechanism": "Aligns complex analytical tasks with endogenous body temperature and cortisol circadian peaks, maximizing cognitive throughput.",
+    "practicalApplication": "Reserving deep analytical research for 9:00 AM if you are an early chronotype, and handling low-energy filing in the late afternoon.",
+    "gameplayContext": "Doubles the impact of study actions when performed during your character's designated optimal phase."
+  },
+  "TEK_34": {
+    "realDefinition": "The empirical adage stating that 'work expands so as to fill the time available for its completion', dictating that loose deadlines breed inefficiency.",
+    "cognitiveMechanism": "Simulates artificial urgency and activates sympathetic nervous arousal, narrowing attentional focus and banishing perfectionist procrastination.",
+    "practicalApplication": "Setting an artificial deadline of 5:00 PM today for an assignment due next week to simulate urgent focus and finish early.",
+    "gameplayContext": "Unlocks huge emergency progress gains at the cost of high stress when operating within 2 cycles of a deadline."
+  },
+  "TEK_35": {
+    "realDefinition": "A behavioral habit architecture pairing an intended new study habit immediately following an established, automatic daily routine.",
+    "cognitiveMechanism": "Leverages existing synaptic highways (Hebbian learning) to anchor new neural pathways without expending conscious willpower.",
+    "practicalApplication": "'After I pour my first cup of morning tea (Current Habit), I will immediately read 5 pages of required reading (New Habit).'",
+    "gameplayContext": "Acts as a passive compounding engine that awards automated progress bonuses every Morning phase."
+  },
+  "TEK_39": {
+    "realDefinition": "The neurobiological process wherein temporary memories encoded during waking hours are reorganized, strengthened, and integrated into long-term cortical networks during slow-wave and REM sleep.",
+    "cognitiveMechanism": "Facilitates hippocampal-neocortical memory replay and synaptic pruning, solidifying learned concepts and clearing toxic metabolic waste.",
+    "practicalApplication": "Reviewing challenging chemical reaction pathways before getting a solid 8 hours of sleep rather than pulling an exhausting all-nighter.",
+    "gameplayContext": "Grants nocturnal comprehension that automatically deposits into your knowledge pool at the dawn of the next Morning phase."
+  },
+  "TEK_40": {
+    "realDefinition": "A 20-30 minute midday restorative protocol (Power Nap or Non-Sleep Deep Rest) that restores autonomic nervous balance without entering deep sleep inertia.",
+    "cognitiveMechanism": "Flushes accumulated cortical adenosine and resets catecholamine transmitter levels (dopamine and norepinephrine), restoring neurocognitive stamina.",
+    "practicalApplication": "Lying down with closed eyes in a quiet campus corner for 20 minutes between grueling morning lectures and afternoon labs.",
+    "gameplayContext": "Rapidly recovers stamina and eases stress in the middle of a demanding academic schedule."
+  },
+  "TEK_41": {
+    "realDefinition": "Brief 1-3 minute bouts of physical activity (stair climbing, jumping jacks, or brisk walking) scattered throughout a sedentary study day.",
+    "cognitiveMechanism": "Elevates cerebral blood flow and stimulates Brain-Derived Neurotrophic Factor (BDNF), enhancing neuroplasticity and boosting executive mood.",
+    "practicalApplication": "Doing 20 bodyweight squats or climbing two flights of campus stairs immediately after finishing a heavy reading chapter.",
+    "gameplayContext": "Instantly refreshes stamina and Joy without cutting into formal study time."
+  },
+  "TEK_42": {
+    "realDefinition": "Spending structured downtime in green spaces or natural environments to replenish depleted voluntary attention reserves (Attention Restoration Theory).",
+    "cognitiveMechanism": "Engages involuntary 'soft fascination', allowing voluntary directed attention mechanisms in the prefrontal cortex to rest and recover.",
+    "practicalApplication": "Sitting on a park bench under campus trees for 15 minutes listening to breeze and birds instead of staring at a smartphone screen.",
+    "gameplayContext": "Significantly lowers stress and restores Joy during study breaks."
+  },
+  "TEK_43": {
+    "realDefinition": "An active pedagogical methodology where students master complex subject matter by systematically preparing and teaching it to peers (Lernen durch Lehren).",
+    "cognitiveMechanism": "Demands deep conceptual scaffolding, anticipating questions, and vocalizing reasoning, which dramatically improves retention and cognitive mastery.",
+    "practicalApplication": "Taking turns presenting weekly seminar readings to your study group and answering spontaneous questions from classmates.",
+    "gameplayContext": "Delivers substantial comprehension and Joy gains when studying in collaboration with peers."
+  },
+  "TEK_44": {
+    "realDefinition": "Collaborative academic inquiry where small cohorts pool perspectives, resolve misconceptions, and hold each other mutually accountable.",
+    "cognitiveMechanism": "Employs social constructivism (Vygotsky's Zone of Proximal Development) and social facilitation to enhance intellectual endurance and motivation.",
+    "practicalApplication": "Meeting three classmates twice a week in the library study room to solve difficult engineering problem sets together.",
+    "gameplayContext": "Distributes simultaneous progress bonuses across all active group assignments on your desk."
+  },
+  "TEK_45": {
+    "realDefinition": "Direct academic consultation with professors, teaching assistants, or faculty advisors during scheduled advisory windows.",
+    "cognitiveMechanism": "Removes conceptual deadlocks through expert scaffolding and corrective feedback, clarifying ambiguous grading rubrics and exam expectations.",
+    "practicalApplication": "Visiting your lecturer's office with 2 specific highlighted questions from last week's lecture to clarify grading parameters.",
+    "gameplayContext": "Clears confusion on target courses and guarantees high comprehension gains."
+  },
+  "TEK_46": {
+    "realDefinition": "A systematic post-mortem ledger documenting every academic exam error, conceptual misunderstanding, and corrective reasoning.",
+    "cognitiveMechanism": "Transforms failure into metacognitive insight, cultivating a growth mindset and building robust cognitive error-detection safeguards.",
+    "practicalApplication": "Maintaining a dedicated notebook detailing why exam question 4 was answered incorrectly and how to identify the conceptual trap in future exams.",
+    "gameplayContext": "Protects against repeating past academic blunders and increases the probability of top academic grades."
+  },
+  "TEK_47": {
+    "realDefinition": "Simulating authentic examination conditions through timed mock tests, previous year papers, and unassisted question solving.",
+    "cognitiveMechanism": "Harnesses the testing effect and develops test-taking fluency while habituating psychological composure to exam pressure.",
+    "practicalApplication": "Taking a timed past exam paper under strict silence without consulting lecture notes or solutions.",
+    "gameplayContext": "Offers an interactive choose-your-difficulty evaluation rewarding high progress and comprehension."
+  },
+  "TEK_48": {
+    "realDefinition": "A metacognitive self-assessment gauging your actual mastery level of learned material before receiving official test results.",
+    "cognitiveMechanism": "Calibrates the accuracy of metacognitive monitoring against true performance, dispelling the illusion of competence.",
+    "practicalApplication": "Estimating your quiz score immediately after finishing, then identifying topics where you were overconfident versus genuinely prepared.",
+    "gameplayContext": "Interactive quiz evaluation: accurately predicting your performance unlocks massive Joy and bonus comprehension."
+  },
+  "TEK_49": {
+    "realDefinition": "An implementation intention strategy formulating commitments as explicit behavioral contingencies: 'If Situation X occurs, then I will execute Response Y'.",
+    "cognitiveMechanism": "Pre-programs behavioral triggers in environmental cues, shifting effortful conscious control into automated situational execution.",
+    "practicalApplication": "'If the clock strikes 2:00 PM, then I will immediately sit at my desk and open my literature review draft.'",
+    "gameplayContext": "Binds an interactive pre-commitment that automatically pays out study progress once triggered."
+  },
+  "TEK_50": {
+    "realDefinition": "Strategically modifying your physical and digital surroundings to make productive study habits frictionless while introducing friction to distractions.",
+    "cognitiveMechanism": "Controls behavioral stimuli (choice architecture), minimizing dependence on depletable conscious willpower.",
+    "practicalApplication": "Placing your study binder open in the center of your desk and placing your phone inside a closed drawer in another room.",
+    "gameplayContext": "Passive protection reducing negative event probabilities across multiple phases."
+  },
+  "TEK_51": {
+    "realDefinition": "A structured lecture note-taking system organizing pages into 3 functional zones: Notes Column, Cue Column, and Summary Area.",
+    "cognitiveMechanism": "Encourages real-time cognitive synthesis and active retrieval formatting, preventing passive verbatim transcription.",
+    "practicalApplication": "Taking lecture notes on the right, jotting key exam questions on the left margin, and writing a 2-sentence synthesis at the bottom.",
+    "gameplayContext": "Boosts comprehension and permanently reduces future revision time for the subject."
+  },
+  "TEK_52": {
+    "realDefinition": "A continuous writing sprint where the student writes non-stop for 10-15 minutes without editing, backspacing, or worrying about grammar.",
+    "cognitiveMechanism": "Silences the internal censor and perfectionist critique, bridging implicit thought into explicit written output to overcome writer's block.",
+    "practicalApplication": "Setting a 10-minute timer and typing uninterrupted brainstorm paragraphs for an essay without deleting any text.",
+    "gameplayContext": "Shatters essay and writing roadblocks, delivering rapid progress injections."
+  },
+  "TEK_53": {
+    "realDefinition": "Mindfully acknowledging academic struggle and self-doubt with kindness and shared humanity rather than harsh self-condemnation.",
+    "cognitiveMechanism": "Downregulates sympathetic nervous fight-or-flight distress and cortisol spikes, restoring prefrontal executive flexibility after setbacks.",
+    "practicalApplication": "Taking a deep breath and telling yourself: 'Everyone struggles with quantitative analysis; stumbling is a natural part of learning, not a character flaw.'",
+    "gameplayContext": "Clears emotional penalties, replenishing Joy and soothing elevated stress."
+  },
+  "TEK_54": {
+    "realDefinition": "A deliberate schedule of progressive review sessions strategically positioned just as memory traces are on the verge of fading.",
+    "cognitiveMechanism": "Forces effortful retrieval at critical decay junctures, maximally expanding synaptic memory trace durability (Ebbinghaus curve).",
+    "practicalApplication": "Reviewing lecture notes on Day 1, Day 3, Day 7, Day 14, and Day 30 to lock facts into permanent memory.",
+    "gameplayContext": "Compounds knowledge gains, yielding recurring comprehension dividends in subsequent chapters."
+  },
+  "TEK_55": {
+    "realDefinition": "Learning conditions that introduce cognitive struggle, effort, and slower initial acquisition, but ultimately lead to deeper long-term retention and flexible transfer.",
+    "cognitiveMechanism": "Encourages deeper elaborative encoding and neural restructuring, outperforming superficial fluent learning.",
+    "practicalApplication": "Solving complex problem variants without looking at example solutions first, embracing the initial productive struggle.",
+    "gameplayContext": "Demands higher stamina expenditure but delivers superior deep comprehension gains."
+  },
+  "TEK_56": {
+    "realDefinition": "Temporarily disengaging from intense analytical problem-solving to take a low-demand walk, allowing subconscious mental processes to incubate ideas.",
+    "cognitiveMechanism": "Engages the Default Mode Network (DMN), facilitating diffuse lateral associations and spontaneous creative synthesis.",
+    "practicalApplication": "Walking around the campus quad after 2 hours of hitting a brick wall on an essay argument, suddenly experiencing the missing conceptual insight.",
+    "gameplayContext": "Overcomes cognitive blockages with an unexpected breakthrough progress surge."
+  },
+  "TEK_57": {
+    "realDefinition": "A questioning strategy where the learner systematically asks 'Why is this fact true?' or 'How does this link to what I already know?' during study.",
+    "cognitiveMechanism": "Connects novel facts to existing semantic schemas in long-term memory, enhancing associative indexing and critical comprehension.",
+    "practicalApplication": "Asking yourself why biological cell membranes are specifically phospholipid bilayers and how that molecular property enables selective permeability.",
+    "gameplayContext": "Drills into fundamental principles, providing high comprehension and uncovering syllabus synergies."
+  },
+  "TEK_58": {
+    "realDefinition": "Highly structured, intentional practice targeted specifically at weaknesses just beyond current competence, accompanied by immediate corrective feedback.",
+    "cognitiveMechanism": "Drives myelinogenesis and structural neuroplastic remodeling in specialized cortical circuits, pushing the boundaries of mastery.",
+    "practicalApplication": "Isolating and drilling only the hardest statistical regression modeling formulas with your lecturer until flawless.",
+    "gameplayContext": "The ultimate academic capstone technique, delivering massive progress and comprehension to major projects."
+  },
+  "FAL_01": {
+    "realDefinition": "An informal logical fallacy rejecting an argument, lecture, or assignment based on personal dislike or bias toward the instructor rather than the merit of the content.",
+    "cognitiveMechanism": "Serves as an emotional rationalization and defensive avoidance mechanism, allowing the anxious student to evade challenging course material.",
+    "practicalApplication": "Separating personal feelings about an eccentric professor from the vital analytical skills their coursework imparts.",
+    "gameplayContext": "Unplayable passive burden in hand: increases stress penalties on all executed study cards by +2.",
+    "creator": "John Locke & Classical Logic Tradition"
+  },
+  "FAL_02": {
+    "realDefinition": "Distorting or oversimplifying a complex academic requirement into an absurd caricature to justify performing slipshod, minimal work.",
+    "cognitiveMechanism": "Reduces acute performance anxiety by framing demanding rubrics as 'pointless bureaucratic busywork', sabotaging genuine learning.",
+    "practicalApplication": "Recognizing the genuine learning competencies behind detailed assignment rubrics instead of dismissing them as pointless hurdles.",
+    "gameplayContext": "Unplayable passive burden in hand: reduces all Course Comprehension gains from study cards to 0.",
+    "creator": "Aristotle & Modern Informal Logic",
+    "originYear": "350 BCE / 1950s"
+  },
+  "FAL_03": {
+    "realDefinition": "A cognitive bias where a student focuses only on exceptional success stories while overlooking the overwhelming majority who suffered academic penalties from procrastination.",
+    "cognitiveMechanism": "Reinforces false security through selective memory and availability heuristics, rationalizing dangerous cramming habits.",
+    "practicalApplication": "Recognizing that occasional stories of classmates passing exams with zero preparation are statistical outliers, not sound academic planning.",
+    "gameplayContext": "Unplayable passive burden in hand: slashes task progress gains from all study cards by 50%."
+  },
+  "FAL_04": {
+    "realDefinition": "Uncritically adopting old course templates or advice from senior students without verifying their relevance or accuracy with current course rubrics.",
+    "cognitiveMechanism": "Outsources critical thinking and cognitive agency, leaving the student vulnerable and disoriented when project parameters shift.",
+    "practicalApplication": "Consulting senior notes as background reference, while always verifying instructions against the official syllabus and lecturer expectations.",
+    "gameplayContext": "Unplayable passive burden in hand: inflates the stamina costs of all other cards in hand by +2."
+  },
+  "FAL_05": {
+    "realDefinition": "A cognitive distortion constraining complex academic situations into two extreme, mutually exclusive binaries: flawless perfection or catastrophic ruin.",
+    "cognitiveMechanism": "Drives maladaptive perfectionism and severe anticipatory anxiety, robbing the student of learning joy and encouraging paralysis.",
+    "practicalApplication": "Accepting that learning is an incremental journey; submitting an 80% draft is far superior to an unstarted perfect fantasy.",
+    "gameplayContext": "Unplayable passive burden in hand: causes Joy to drop by -2 every time a study card is played.",
+    "creator": "Dichotomous Logic Tradition & Aaron T. Beck"
+  },
+  "TEK_59": {
+    "realDefinition": "Complete psychological detachment through returning home helps replenish emotional and physical energy reserves depleted by intense academic deadlines.",
+    "cognitiveMechanism": "A supportive home environment lowers chronic cortisol activation, restores emotional regulation, and prevents prolonged burnout before a new semester.",
+    "practicalApplication": "Once urgent obligations are finished ahead of schedule, allow yourself a genuine break away from campus pressure.",
+    "gameplayContext": "Post-task closing phase card (1x Exhaust). Restores +8 Energy, +5 Joy, -6 Stress, clears temporary debuffs, and skips 2 full cycles (8 phases) with zero absence penalty.",
+    "creator": "Recovery Psychology & Social Restoration"
+  },
+  "TEK_60": {
+    "realDefinition": "Autonomous leisure time (me time) is recreational rest chosen freely after primary responsibilities are completed, without productivity guilt.",
+    "cognitiveMechanism": "Provides healthy dopamine self-reward signaling, reinforcing positive associations between timely task completion and genuine calm.",
+    "practicalApplication": "Enjoy hobbies, games, or shows guilt-free once your tasks are done so motivation remains sustainable.",
+    "gameplayContext": "Post-task closing phase card (1x Exhaust). Restores +4 Energy, +4 Joy, -4 Stress, removes 1 active debuff, and grants +1 Reroll without skipping cycles."
+  },
+  "NEG_01": {
+    "realDefinition": "The psychological tendency to view past memories as far warmer and safer than current reality as an emotional escape from task pressure.",
+    "cognitiveMechanism": "Under peak stress, positive memories can act as motivational fuel (Memory Positive) or turn into a cursed high-voltage burst when anxiety exceeds available mental energy.",
+    "practicalApplication": "Treat past successes as proof that you can overcome hard stretches, rather than retreating into nostalgia to avoid starting today's work.",
+    "gameplayContext": "Senja's exclusive Negative Thought card. Normal cuts Joy -3 and locks hand 2 phases; Rumination tags cards with Memory (all cards gain 3x, and Stress > Cost burns the card to Exhaust on play).",
+    "creator": "Nostalgic Rumination & Rosy Retrospection",
+    "originYear": "Modern Cognitive Psychology"
+  },
+  "NEG_02": {
+    "realDefinition": "Feeling psychologically trapped and suffocated when workspace demands, deadlines, and intrusive thoughts close in simultaneously.",
+    "cognitiveMechanism": "Chronic pressure triggers attentional narrowing (tunnel vision), shrinking the behavioral options your mind perceives until no breathing room remains.",
+    "practicalApplication": "When your study corner feels suffocating, step briefly into a different spot or break focus down into one small reachable step.",
+    "gameplayContext": "Senja's exclusive Negative Thought card. Restricts next draw to 1 card in Normal mode, or exhausts all remaining hand cards after acting during Rumination.",
+    "originYear": "Clinical Psychology"
+  },
+  "NEG_03": {
+    "realDefinition": "A psychological state where a person stops trying to improve a hard situation after believing past failures proved their efforts no longer matter.",
+    "cognitiveMechanism": "Repeated setbacks condition self-regulation into passivity, even when real opportunities to regain agency are open again.",
+    "practicalApplication": "Rebuild your sense of agency through 10-minute micro-goals to prove to your brain that deliberate action still shifts outcomes.",
+    "gameplayContext": "Senja's exclusive Negative Thought card. Locks Energy at 3 for 2 phases in Normal mode, or sets Energy to 10 with 1 forced card during Rumination (defiance drops Energy to 0 next turn)."
+  },
+  "NEG_04": {
+    "realDefinition": "A short-term mood-repair coping pattern of postponing or abandoning obligations to escape immediate anxiety.",
+    "cognitiveMechanism": "The brain prioritizes instant emotional relief by pushing away stress triggers (tasks), which worsens long-term backlog and dread.",
+    "practicalApplication": "Lower perfectionistic standards during the first five minutes of a dreaded task so fear of failure doesn't push you to abandon it.",
+    "gameplayContext": "Senja's exclusive Negative Thought card. Prevents technique draws next phase in Normal mode, or returns desk tasks to drawer, +2 Stress, and cuts -20 Progress on up to 2 non-Final-Project tasks during Rumination."
+  },
+  "NEG_05": {
+    "realDefinition": "A cognitive distortion of slapping harsh permanent labels onto yourself ('I'm useless', 'I'm stupid') after situational mistakes.",
+    "cognitiveMechanism": "Equating a behavioral slip with a flawed core identity erodes self-efficacy and sabotages emotional recovery.",
+    "practicalApplication": "Separate performance feedback from personal worth: an unsatisfactory draft means the strategy needs adjusting, not that you are broken.",
+    "gameplayContext": "Senja's exclusive Negative Thought card. Disables special card effects for 2 phases normally, or stamps a permanent Negative Title scar during Rumination."
+  },
+  "SIN_01": {
+    "realDefinition": "Channeling acute frustration or aggression into short-burst arousal to break through stalled work.",
+    "cognitiveMechanism": "Anger elevates sympathetic activation and impulsive initiation (Id drive), yet accelerates cortisol fatigue and cognitive Stress accumulation.",
+    "practicalApplication": "Use urgency bursts strictly to crack an initial stalemate, then transition to calmer pacing before emotional overload hijacks focus.",
+    "gameplayContext": "Karsa's Wrath mask doubles task Progress (2x) while doubling Stress gain and adding +2 card Energy cost outside Finale Performance."
+  },
+  "SIN_02": {
+    "realDefinition": "Single-spotlight perfectionism that produces strong output on 1 clear target but fractures under multitasking.",
+    "cognitiveMechanism": "Single-task commitment cuts attention residue; dividing focus threatens ego-ideal self-esteem and triggers perfectionistic tension.",
+    "practicalApplication": "Clear your physical desk down to 1 top-priority task when doing deep solitary work, and avoid rejecting needed breaks.",
+    "gameplayContext": "Karsa's Pride mask grants +20 Progress, +20 Understanding, and 15% drawer splash with 1 desk task, while blocking Redraw and penalizing multi-task desks."
+  },
+  "SIN_03": {
+    "realDefinition": "Impulsive hoarding of excessive options and materials until working memory and energy control lock in place.",
+    "cognitiveMechanism": "Expanding available study options increases cross-concept synthesis, but cognitive greed clogs rest recovery and adaptive flexibility.",
+    "practicalApplication": "Only pull large reference sets when your stamina baseline is stable—too many open options without recovery accelerates burnout.",
+    "gameplayContext": "Karsa's Greed mask widens hand size to 6 and doubles Understanding (2x), while locking Energy at 4 and forbidding Rest and Redraw."
+  },
+  "SIN_04": {
+    "realDefinition": "Deliberate or defensive energy-conservation mode that sacrifices rapid output to replenish psychophysiological reserves.",
+    "cognitiveMechanism": "Dropping action demands while amplifying rest quality allows the parasympathetic system to restore executive resources faster.",
+    "practicalApplication": "When exhausted, temporarily lowering output targets rather than forcing full speed enables faster sustainable rebound.",
+    "gameplayContext": "Karsa's Sloth mask drops card Energy cost to 0 and doubles Rest recovery (2x), trading off -60% Progress outside Finale Performance."
+  },
+  "SIN_05": {
+    "realDefinition": "Binge-studying impulse that consumes multiple materials in one marathon gulp without filtering hidden strain.",
+    "cognitiveMechanism": "Batch execution spikes short-term volume, yet peak emotional and fatigue costs across all batched items hit simultaneously.",
+    "practicalApplication": "Check total emotional and stamina overhead before bundling multiple heavy deliverables into a single block.",
+    "gameplayContext": "Karsa's Gluttony mask fires up to 3 hand cards together when 1 is played while discarding only the primary choice, applying peak hand costs."
+  },
+  "SIN_06": {
+    "realDefinition": "Catch-up competitive drive that burns hottest when far behind and cools rapidly once parity feels within reach.",
+    "cognitiveMechanism": "Upward social comparison ignites fierce early compensation (0-50%), yet loses intrinsic fuel once relative inferiority fades (>50%).",
+    "practicalApplication": "Use initial catch-up urgency to launch overdue starts, then rely on structured milestones to finish the final 25% steadily.",
+    "gameplayContext": "Karsa's Envy mask boosts Progress 2x at 0-25% and +50% at 26-50%, then slows to 0.5x at 51-75% and 0 above 75% outside Finale."
+  },
+  "SIN_07": {
+    "realDefinition": "Unrestrained immersion in euphoria and creative passion that turns positive affect into soaring output at full stamina cost.",
+    "cognitiveMechanism": "High dopaminergic arousal widens creative fluency and speed, yet without pacing brakes can drain physical reserves completely.",
+    "practicalApplication": "Ride high-enthusiasm waves intentionally on demanding work while scheduling guaranteed recovery immediately afterward.",
+    "gameplayContext": "Karsa's Lust mask adds +15% Progress & +15% Understanding per Joy point, then drains remaining Energy to 0 outside Finale."
+  }
+}
