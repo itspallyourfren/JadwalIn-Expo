@@ -1,14 +1,14 @@
 // src/components/CrystalEdgeDock.tsx - Vertical Sharp Crystal Dock for Secondary Controls
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Layers, ScrollText, Pause, HelpCircle, Info } from 'lucide-react';
+import { Layers, Pause, HelpCircle, Info } from 'lucide-react';
 import { soundManager } from './AudioPlayer';
 import { useSettingsStore } from '../store/useSettingsStore';
 import { t } from '../engine/i18n';
 
 export interface CrystalEdgeDockProps {
   onOpenDeck: () => void;
-  onOpenLog: () => void;
+  onOpenLog?: () => void;
   onOpenDossier?: () => void;
   onOpenPause: () => void;
   onOpenHelp?: () => void;
@@ -18,7 +18,7 @@ export interface CrystalEdgeDockProps {
 
 const CrystalEdgeDockComponent: React.FC<CrystalEdgeDockProps> = ({
   onOpenDeck,
-  onOpenLog,
+  onOpenLog: _onOpenLog,
   onOpenDossier: _onOpenDossier,
   onOpenPause,
   onOpenHelp,
@@ -36,15 +36,6 @@ const CrystalEdgeDockComponent: React.FC<CrystalEdgeDockProps> = ({
       action: onOpenDeck,
       accent: 'text-[#2D6A4F]',
       tooltip: t('edgeDock.deckTooltip', undefined, locale),
-    },
-    {
-      id: 'tutorial-dock-log',
-      label: t('edgeDock.log', undefined, locale),
-      key: 'L',
-      icon: ScrollText,
-      action: onOpenLog,
-      accent: 'text-[#B45309]',
-      tooltip: t('edgeDock.logTooltip', undefined, locale),
     },
     {
       id: 'tutorial-dock-help',

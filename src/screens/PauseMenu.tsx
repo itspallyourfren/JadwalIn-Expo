@@ -166,7 +166,7 @@ export const PauseMenu: React.FC<PauseMenuProps> = ({ isOpen, onResume, onQuit }
                 className="flat-sheen h-13 rounded-xl bg-[#F5EFE6] hover:bg-[#EADBCE] border-2 border-[#D4C3A3] text-[#3D2614] font-black text-base flex items-center justify-center gap-2 cursor-pointer"
               >
                 {isFullscreen ? <Minimize size={19} /> : <Maximize size={19} />}
-                <span>{isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'}</span>
+                <span>{t(isFullscreen ? 'pauseMenu.exitFullscreen' : 'pauseMenu.fullscreen', undefined, locale)}</span>
               </button>
             </div>
 

@@ -1060,7 +1060,7 @@ export const GameplayScreen: React.FC<{
         return;
       }
 
-      if (matchKey(keys.openLog) || e.key === 'l' || e.key === 'L') {
+      if (!stateRef.current.run?.isExpoMode && (matchKey(keys.openLog) || e.key === 'l' || e.key === 'L')) {
         e.preventDefault();
         setLogOpen((v) => !v);
         return;

@@ -12,6 +12,8 @@ import {
 import { getCharacterAsset } from '../data/assetMap'
 import { resolveCardTemplateAndArt } from '../prototype/card_lab/figmaCardResolver'
 import { getStorySceneLines } from './story'
+import { UI_ID } from '../data/locales/ui_id'
+import { UI_EN } from '../data/locales/ui_en'
 import {
   createExpoRunState,
   drawFromExpoQueue,
@@ -230,5 +232,39 @@ describe('Expo Run Engine & Configuration', () => {
     }
 
     expect(missing).toEqual([])
+  })
+
+  it('resolves all static i18n keys used by Expo UI screens and PauseMenu in both id and en', () => {
+    const getVal = (obj: Record<string, unknown>, keyPath: string): unknown =>
+      keyPath.split('.').reduce<unknown>(
+        (acc, part) => (acc && typeof acc === 'object' ? (acc as Record<string, unknown>)[part] : undefined),
+        obj
+      )
+
+    const srcRoot = path.resolve(__dirname, '..')
+    const uiFiles = [
+      'screens/PauseMenu.tsx',
+      'screens/ExpoHomeScreen.tsx',
+      'screens/ExpoResultScreen.tsx',
+      'components/AboutJadwalInModal.tsx',
+      'components/ExpoSpotlightTour.tsx',
+      'components/CrystalEdgeDock.tsx',
+      'screens/CharacterSelectScreen.tsx',
+      'screens/CharacterBriefingScreen.tsx',
+    ]
+    const missingKeys: string[] = []
+    for (const rel of uiFiles) {
+      const content = fs.readFileSync(path.join(srcRoot, rel), 'utf8')
+      for (const match of content.matchAll(/t\(\s*'([a-zA-Z0-9_.]+)'/g)) {
+        const key = match[1]
+        if (typeof getVal(UI_ID as unknown as Record<string, unknown>, key) !== 'string') {
+          missingKeys.push(`id:${key} (${rel})`)
+        }
+        if (typeof getVal(UI_EN as unknown as Record<string, unknown>, key) !== 'string') {
+          missingKeys.push(`en:${key} (${rel})`)
+        }
+      }
+    }
+    expect(missingKeys).toEqual([])
   })
 })
