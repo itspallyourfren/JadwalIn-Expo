@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowLeft, Play, Sparkles, Check, ShieldAlert, Award, Lock, Maximize, Minimize } from 'lucide-react';
+import { ArrowLeft, Play, Sparkles, Check, ShieldAlert, Award, Lock, Maximize, Minimize, ExternalLink } from 'lucide-react';
 import { soundManager } from '../components/AudioPlayer';
 import { CrystalBackdrop } from '../components/CrystalBackdrop';
 import { getCharacterAsset } from '../data/assetMap';
@@ -19,6 +19,7 @@ const Paperclip: React.FC<{ className?: string; color?: string }> = ({ className
 );
 
 import { CHARACTER_THEMES, CHARACTER_BRIEFINGS } from '../data/characterBriefingData';
+import { EXPO_MAIN_GAME_URL, isExpoCharacterId } from '../data/expoConfig';
 
 interface CharacterSelectScreenProps {
   onProceedToBriefing: (charId: CharacterId) => void;
@@ -39,24 +40,30 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
     return addFullscreenChangeListener((active) => setIsFullscreen(active));
   }, []);
 
-  const regularRoster = (karakterJson as CharacterData[]).filter((c) => ['CHR-01', 'CHR-02'].includes(c.id));
-  const expertRoster = EXPERT_CHARACTERS.filter((c) => c.id === 'CHR-07');
-  const easyRoster: CharacterData[] = [];
-  const fullRegularRoster = [...regularRoster];
+  const regularRoster = (karakterJson as CharacterData[]).slice(0, 6);
+  // Pisahkan: Expert Asli (CHR-07..12) + V3 (CHR-13..15) + Expert Varian (CHR-16..21)
+  const expertRoster = EXPERT_CHARACTERS.filter((c) => ['CHR-07', 'CHR-08', 'CHR-09', 'CHR-10', 'CHR-11', 'CHR-12', 'CHR-13', 'CHR-14', 'CHR-15', 'CHR-16', 'CHR-17', 'CHR-18', 'CHR-19', 'CHR-20', 'CHR-21'].includes(c.id));
+  // Santai / Reguler Varian (CHR-22..24) digabung ke Roster Reguler
+  const easyRoster = EXPERT_CHARACTERS.filter((c) => ['CHR-22', 'CHR-23', 'CHR-24'].includes(c.id));
+  const fullRegularRoster = [...regularRoster, ...easyRoster];
 
   const rawCharacters =
     rosterTab === 'regular'
       ? fullRegularRoster
       : rosterTab === 'expert'
       ? expertRoster
-      : [...regularRoster, ...expertRoster];
+      : [...regularRoster, ...EXPERT_CHARACTERS];
 
-  // Urutkan agar seluruh karakter yang sudah terbuka (unlocked) tampil di atas, dan yang masih terkunci (isComingSoon) turun ke bawah
-  const characters = [...rawCharacters].sort(
-    (a, b) => Number(Boolean(a.isComingSoon)) - Number(Boolean(b.isComingSoon))
-  );
+  // Urutkan karakter yang terbuka di versi Expo (Raden, Nirmala, Bhumi) paling atas, lalu karakter Versi Penuh, lalu Coming Soon
+  const characters = [...rawCharacters].sort((a, b) => {
+    const aExpo = isExpoCharacterId(a.id) ? 0 : 1;
+    const bExpo = isExpoCharacterId(b.id) ? 0 : 1;
+    if (aExpo !== bExpo) return aExpo - bExpo;
+    return Number(Boolean(a.isComingSoon)) - Number(Boolean(b.isComingSoon));
+  });
 
   const current = characters[selectedIdx] ?? characters[0];
+  const isCurrentExpoLocked = !isExpoCharacterId(current.id) || Boolean(current.isComingSoon);
   const localizedCurrent = localizeCharacter(current, locale);
   const rawBrief = CHARACTER_BRIEFINGS[current.id];
   const currentBrief = rawBrief ? localizeBriefing(rawBrief, locale) : undefined;
@@ -153,7 +160,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
               onClick={() => { if (rosterTab !== 'all') { soundManager.playSfx('click'); setRosterTab('all'); setSelectedIdx(0); } }}
               className={`px-3 py-1 rounded-xl text-xs font-black tracking-wider transition-all cursor-pointer ${rosterTab === 'all' ? 'bg-[#3D2614] text-[#FAF6EE] shadow-xs' : 'bg-[#FAF6EE] text-[#7A583A] hover:bg-[#EADBCE] border border-[#CBB59D]'}`}
             >
-              {t('characterSelect.allFilter', undefined, locale)} ({regularRoster.length + expertRoster.length})
+              {t('characterSelect.allFilter', undefined, locale)} ({regularRoster.length + EXPERT_CHARACTERS.length})
             </button>
             <button
               type="button"
@@ -182,6 +189,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                 const isRegularMode =
                   regularRoster.some((r) => r.id === c.id) ||
                   easyRoster.some((r) => r.id === c.id);
+                const isExpoLocked = !isExpoCharacterId(c.id) || Boolean(c.isComingSoon);
 
                 return (
                   <div
@@ -224,16 +232,25 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                         </span>
                         {isSelected ? (
                           <span className="text-white px-2 py-0.5 text-xs font-black tracking-widest uppercase rounded rotate-[-2deg] shadow-xs flex items-center gap-1 border border-white/60" style={{ backgroundColor: theme.primary }}>
-                            {c.isComingSoon ? <Lock size={12} /> : <span>★</span>}
-                            <span>{c.isComingSoon ? t('characterSelect.lockedBadge', undefined, locale) : t('characterSelect.selectedBadge', undefined, locale)}</span>
+                            {isExpoLocked ? <Lock size={12} /> : <span>★</span>}
+                            <span>{isExpoLocked ? t('characterSelect.lockedBadge', undefined, locale) : t('characterSelect.selectedBadge', undefined, locale)}</span>
                           </span>
                         ) : (
-                          <span className={`text-xs font-black px-2 py-0.5 rounded border flex items-center gap-1 ${c.isComingSoon ? 'border-[#FACC15] bg-[#FEF08A] text-[#854D0E]' : `border-[#CBB59D]/60 ${theme.badgeBg} ${theme.badgeText}`}`}>
-                            {c.isComingSoon && <Lock size={11} />}
+                          <span className={`text-xs font-black px-2 py-0.5 rounded border flex items-center gap-1 ${isExpoLocked ? 'border-[#CBB59D] bg-[#FAF6EE] text-[#7A583A]' : `border-[#CBB59D]/60 ${theme.badgeBg} ${theme.badgeText}`}`}>
+                            {isExpoLocked && <Lock size={11} />}
                             <span>{c.mbti}</span>
                           </span>
                         )}
                       </div>
+
+                      {isExpoLocked && (
+                        <div className="absolute bottom-[68px] right-2 z-30 pointer-events-none">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#3D2614] text-[#FAF6EE] border border-[#D4C3A3] text-xs font-black uppercase tracking-wider whitespace-nowrap shadow-sm">
+                            <Lock size={11} className="text-[#F0E714]" />
+                            <span>{t('expo.charSelect.fullVersionBadge', undefined, locale)}</span>
+                          </span>
+                        </div>
+                      )}
 
                       <div className="absolute inset-x-0 -top-5 bottom-[58px] flex items-start justify-center pointer-events-none z-25 overflow-visible">
                         <img
@@ -241,6 +258,8 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                           alt={localizedC.name}
                           decoding="async"
                           className={`h-[248px] w-auto max-w-none object-contain pointer-events-none transition-transform duration-200 ${
+                            isExpoLocked ? 'grayscale-[40%] opacity-80' : ''
+                          } ${
                             isSelected ? 'scale-108 -translate-y-1.5 drop-shadow-[0_8px_16px_rgba(0,0,0,0.25)]' : 'group-hover:scale-105 group-hover:-translate-y-1 drop-shadow-[0_4px_8px_rgba(0,0,0,0.15)]'
                           }`}
                         />
@@ -358,16 +377,22 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
               </div>
 
               {/* Action Button */}
-              {current.isComingSoon ? (
-                <div className="relative shrink-0 min-w-[290px] h-full bg-[#EADBCE] border-l-4 border-l-[#CBB59D] flex flex-col items-center justify-center gap-1 px-6 font-black text-[#7A583A] select-none opacity-90">
-                  <div className="flex items-center gap-2 text-base font-black tracking-wide text-[#3D2614]">
-                    <Lock size={16} className="text-[#8C6D53]" />
-                    <span>{t('characterSelect.actionLocked', undefined, locale)}</span>
+              {isCurrentExpoLocked ? (
+                <a
+                  href={EXPO_MAIN_GAME_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flat-sheen relative shrink-0 min-w-[290px] h-full bg-[#F4EBE1] hover:bg-[#EADBCE] border-l-4 border-l-[#D97706] flex flex-col items-center justify-center gap-1.5 px-6 font-black text-[#3D2614] cursor-pointer transition-colors"
+                >
+                  <div className="flex items-center gap-2 text-base font-black tracking-wide text-[#92400E]">
+                    <Lock size={17} className="text-[#B45309]" />
+                    <span>{current.isComingSoon ? t('characterSelect.actionLocked', undefined, locale) : t('expo.charSelect.fullVersionLockedTitle', undefined, locale)}</span>
                   </div>
-                  <span className="text-xs font-bold text-[#8C6D53] tracking-widest uppercase text-center">
-                    {t('characterSelect.actionLockedSub', undefined, locale)}
+                  <span className="text-xs font-black text-[#5C3D24] tracking-wider uppercase flex items-center gap-1">
+                    <span>{current.isComingSoon ? t('characterSelect.actionLockedSub', undefined, locale) : t('expo.charSelect.fullVersionLockedSub', undefined, locale)}</span>
+                    {!current.isComingSoon && <ExternalLink size={13} />}
                   </span>
-                </div>
+                </a>
               ) : (
                 <button
                   type="button"

@@ -905,6 +905,9 @@ export const UI_ID = {
       regularTag: "Reguler",
       expertTag: "Mahir · Tantangan",
       missionNote: "Misi Expo: 2 Hari · 2 Tugas",
+      fullVersionBadge: "VERSI PENUH",
+      fullVersionLockedTitle: "Terkunci · Versi Penuh",
+      fullVersionLockedSub: "Tersedia di jadwalin.xyz ↗",
     },
     about: {
       title: "Tentang Jadwal-In!",

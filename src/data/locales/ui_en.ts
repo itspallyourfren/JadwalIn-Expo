@@ -905,6 +905,9 @@ export const UI_EN = {
       regularTag: "Regular",
       expertTag: "Expert · Challenge",
       missionNote: "Expo Mission: 2 Days · 2 Tasks",
+      fullVersionBadge: "FULL GAME",
+      fullVersionLockedTitle: "Locked · Full Version",
+      fullVersionLockedSub: "Play free at jadwalin.xyz ↗",
     },
     about: {
       title: "About Jadwal-In!",
