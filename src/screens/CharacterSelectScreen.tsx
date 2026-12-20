@@ -41,8 +41,8 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
   }, []);
 
   const regularRoster = (karakterJson as CharacterData[]).slice(0, 6);
-  // Pisahkan: Expert Asli (CHR-07..12) + V3 (CHR-13..15) + Expert Varian (CHR-16..21)
-  const expertRoster = EXPERT_CHARACTERS.filter((c) => ['CHR-07', 'CHR-08', 'CHR-09', 'CHR-10', 'CHR-11', 'CHR-12', 'CHR-13', 'CHR-14', 'CHR-15', 'CHR-16', 'CHR-17', 'CHR-18', 'CHR-19', 'CHR-20', 'CHR-21'].includes(c.id));
+  // Pisahkan: Expert Asli (CHR-07..12) + V3 (CHR-13..15)
+  const expertRoster = EXPERT_CHARACTERS.filter((c) => ['CHR-07', 'CHR-08', 'CHR-09', 'CHR-10', 'CHR-11', 'CHR-12', 'CHR-13', 'CHR-14', 'CHR-15'].includes(c.id));
   // Santai / Reguler Varian (CHR-22..24) digabung ke Roster Reguler
   const easyRoster = EXPERT_CHARACTERS.filter((c) => ['CHR-22', 'CHR-23', 'CHR-24'].includes(c.id));
   const fullRegularRoster = [...regularRoster, ...easyRoster];
