@@ -37,7 +37,11 @@ const TIER_COLORS: Record<string, { bg: string; text: string; border: string }> 
   },
 };
 
-export const EndingCatalogView: React.FC = () => {
+export interface EndingCatalogViewProps {
+  unlockAll?: boolean;
+}
+
+export const EndingCatalogView: React.FC<EndingCatalogViewProps> = ({ unlockAll = false }) => {
   const archive = useGameStore((s) => s.archive);
   const locale = useSettingsStore((s) => s.locale);
   const [selectedEndingId, setSelectedEndingId] = useState<EndingId>('END_01');
@@ -52,7 +56,7 @@ export const EndingCatalogView: React.FC = () => {
   const selectedEnding =
     allEndings.find((e) => e.id === selectedEndingId) ?? allEndings[0];
   const locSelectedEnding = localizeEnding(selectedEnding, locale);
-  const isSelectedUnlocked = unlockedEndingIds.has(selectedEnding.id);
+  const isSelectedUnlocked = unlockAll || unlockedEndingIds.has(selectedEnding.id);
   const selectedTier = TIER_COLORS[selectedEnding.tierRank] ?? TIER_COLORS.C;
 
   return (
@@ -61,7 +65,7 @@ export const EndingCatalogView: React.FC = () => {
       <div className="col-span-5 flex flex-col gap-2.5 overflow-y-auto pr-2 h-full">
         {allEndings.map((ending) => {
           const locEnding = localizeEnding(ending, locale);
-          const isUnlocked = unlockedEndingIds.has(ending.id);
+          const isUnlocked = unlockAll || unlockedEndingIds.has(ending.id);
           const isSelected = ending.id === selectedEndingId;
           const tier = TIER_COLORS[ending.tierRank] ?? TIER_COLORS.C;
 

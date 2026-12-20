@@ -54,6 +54,7 @@ interface DeckViewerModalProps {
   isSenjaRumination?: boolean;
   initialTab?: TabType;
   allowRealWorldCatalog?: boolean;
+  unlockAllEndings?: boolean;
   locale?: LocaleId;
 }
 
@@ -68,6 +69,7 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
   characterId,
   initialTab = 'ALL',
   allowRealWorldCatalog = false,
+  unlockAllEndings = false,
   locale: propLocale,
 }) => {
   const [activeTab, setActiveTab] = useState<TabType>(initialTab);
@@ -80,9 +82,11 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
   const archive = useGameStore((s) => s.archive);
   const storeLocale = useSettingsStore((s) => s.locale);
   const locale = propLocale ?? (typeof window === 'undefined' ? (getActiveLocale() || storeLocale) : storeLocale);
-  const unlockedEndingsCount = (archive?.completedRuns ?? []).length > 0
-    ? new Set((archive?.completedRuns ?? []).map((r) => r.endingId)).size
-    : 0;
+  const unlockedEndingsCount = unlockAllEndings
+    ? 10
+    : (archive?.completedRuns ?? []).length > 0
+      ? new Set((archive?.completedRuns ?? []).map((r) => r.endingId)).size
+      : 0;
   const unlockedAchievementsCount = archive?.unlockedAchievements?.length ?? 0;
 
   React.useEffect(() => {
@@ -509,7 +513,7 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
                   onViewCardImage={(id) => setFullCardViewId(id)}
                 />
               ) : activeTab === 'ENDING_CATALOG' ? (
-                <EndingCatalogView />
+                <EndingCatalogView unlockAll={unlockAllEndings} />
               ) : activeTab === 'ACHIEVEMENT_CATALOG' ? (
                 <AchievementGalleryView />
               ) : activeTab === 'REAL_WORLD' ? (
