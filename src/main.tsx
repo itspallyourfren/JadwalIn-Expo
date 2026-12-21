@@ -5,13 +5,19 @@ import './index.css'
 import { getActiveLocale, preloadLocaleBundle } from './engine/i18n'
 import { preloadStoryLocale } from './engine/storyTranslationHelper'
 
-// Always unregister any inherited service worker in Expo build so booth devices never serve stale caches
+// Register offline PWA service worker in production builds; unregister in dev so HMR stays instant
 if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
-  navigator.serviceWorker.getRegistrations().then((registrations) => {
-    for (const registration of registrations) {
-      registration.unregister()
-    }
-  })
+  if (import.meta.env.PROD) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {})
+    })
+  } else {
+    navigator.serviceWorker.getRegistrations().then((registrations) => {
+      for (const registration of registrations) {
+        registration.unregister()
+      }
+    })
+  }
 }
 
 async function bootstrap() {

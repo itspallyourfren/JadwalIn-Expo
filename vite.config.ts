@@ -30,12 +30,42 @@ function readPackageVersion(): string {
   }
 }
 
+function generateOfflineManifestPlugin() {
+  return {
+    name: 'jadwalin-expo-offline-manifest',
+    closeBundle() {
+      const distDir = path.resolve(rootDir, './dist')
+      if (!fs.existsSync(distDir)) return
+      const files: string[] = ['/']
+      const walk = (dir: string) => {
+        for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+          const full = path.join(dir, entry.name)
+          if (entry.isDirectory()) {
+            walk(full)
+          } else {
+            const rel = '/' + path.relative(distDir, full).replace(/\\/g, '/')
+            if (rel === '/sw.js' || rel === '/offline-manifest.json' || rel === '/_headers') continue
+            files.push(rel)
+          }
+        }
+      }
+      walk(distDir)
+      const manifest = {
+        version: readPackageVersion(),
+        generatedAt: new Date().toISOString(),
+        files: files.sort(),
+      }
+      fs.writeFileSync(path.join(distDir, 'offline-manifest.json'), JSON.stringify(manifest))
+    },
+  }
+}
+
 export default defineConfig({
   define: {
     __APP_VERSION__: JSON.stringify(readPackageVersion()),
     __GIT_BRANCH__: JSON.stringify(readGitBranch()),
   },
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), generateOfflineManifestPlugin()],
   server: {
     port: 5174,
   },

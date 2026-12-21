@@ -1,11 +1,13 @@
 // src/screens/ExpoHomeScreen.tsx — Main-game-styled Home Screen for Jadwal-In! Expo Version
 import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react'
 import { motion, AnimatePresence, useAnimationControls } from 'framer-motion'
-import { Play, Layers, Settings, Trophy, Info, ExternalLink, Sparkles } from 'lucide-react'
+import { Play, Layers, Settings, Trophy, Info, ExternalLink, Sparkles, Film } from 'lucide-react'
 import { soundManager } from '../components/AudioPlayer'
 import { CrystalBackdrop } from '../components/CrystalBackdrop'
 import { DeckViewerModal, type TabType } from '../components/DeckViewerModal'
 import { AboutJadwalInModal } from '../components/AboutJadwalInModal'
+import { TeaserVideoModal } from '../components/TeaserVideoModal'
+import { OfflineDownloadButton } from '../components/OfflineDownloadButton'
 import { AudioSettingsModal } from './AudioSettingsModal'
 import { type AnnaPose, ANNA_SPRITES } from '../data/annaSprites'
 import {
@@ -174,6 +176,7 @@ export const ExpoHomeScreen: React.FC<ExpoHomeScreenProps> = ({ onStartDemo }) =
 
   const [showAbout, setShowAbout] = useState(false)
   const [showSettings, setShowSettings] = useState(false)
+  const [showTeaser, setShowTeaser] = useState(false)
   const [showCatalogModal, setShowCatalogModal] = useState(false)
   const [catalogInitialTab, setCatalogInitialTab] = useState<TabType>('CATALOG')
 
@@ -404,6 +407,20 @@ export const ExpoHomeScreen: React.FC<ExpoHomeScreenProps> = ({ onStartDemo }) =
             EN
           </button>
         </div>
+
+        <button
+          type="button"
+          onClick={() => {
+            soundManager.playSfx('click')
+            setShowTeaser(true)
+          }}
+          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#B45309] hover:bg-[#92400E] text-[#FAF6EE] border-2 border-[#3D2614] text-xs font-black uppercase tracking-wider shadow-sm cursor-pointer transition-colors"
+        >
+          <Film size={15} />
+          <span>{locale === 'en' ? 'TEASER' : 'TEASER VIDEO'}</span>
+        </button>
+
+        <OfflineDownloadButton />
       </div>
 
       {/* Kolom Kanan: Logo + CTA Demo + Galeri (View Only) + Pengaturan + Tentang */}
@@ -590,6 +607,7 @@ export const ExpoHomeScreen: React.FC<ExpoHomeScreenProps> = ({ onStartDemo }) =
         locale={locale}
       />
       <AboutJadwalInModal isOpen={showAbout} onClose={() => setShowAbout(false)} />
+      <TeaserVideoModal isOpen={showTeaser} onClose={() => setShowTeaser(false)} />
       {showSettings && <AudioSettingsModal onClose={() => setShowSettings(false)} />}
     </div>
   )
