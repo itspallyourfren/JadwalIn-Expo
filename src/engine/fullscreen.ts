@@ -1,12 +1,64 @@
 // src/engine/fullscreen.ts - Cross-Browser Fullscreen & Screen Orientation Management
-export function isFullscreenActive(): boolean {
-  if (typeof document === 'undefined') return false;
-  return Boolean(
+export type VideoFullscreenAction =
+  | 'enter-overlay'
+  | 'exit-overlay'
+  | 'enter-native'
+  | 'exit-native';
+
+export function getFullscreenElement(): Element | null {
+  if (typeof document === 'undefined') return null;
+  return (
     document.fullscreenElement ||
-      (document as any).webkitFullscreenElement ||
-      (document as any).mozFullScreenElement ||
-      (document as any).msFullscreenElement
+    (document as any).webkitFullscreenElement ||
+    (document as any).mozFullScreenElement ||
+    (document as any).msFullscreenElement ||
+    null
   );
+}
+
+export function isFullscreenActive(): boolean {
+  return Boolean(getFullscreenElement());
+}
+
+export function resolveVideoFullscreenAction(params: {
+  isOverlayFullscreen: boolean;
+  videoElement: Element | null;
+  activeFullscreenElement: Element | null;
+}): VideoFullscreenAction {
+  if (params.isOverlayFullscreen) return 'exit-overlay';
+  if (params.videoElement && params.activeFullscreenElement === params.videoElement) {
+    return 'exit-native';
+  }
+  // When the game (or another element) is already fullscreen, expand the video via an
+  // independent full-viewport overlay so toggling video fullscreen never exits the game.
+  if (params.activeFullscreenElement) {
+    return 'enter-overlay';
+  }
+  return 'enter-native';
+}
+
+async function exitCurrentFullscreen(): Promise<void> {
+  if (document.exitFullscreen) {
+    await document.exitFullscreen();
+  } else if ((document as any).webkitExitFullscreen) {
+    await (document as any).webkitExitFullscreen();
+  } else if ((document as any).mozCancelFullScreen) {
+    await (document as any).mozCancelFullScreen();
+  } else if ((document as any).msExitFullscreen) {
+    await (document as any).msExitFullscreen();
+  }
+}
+
+export async function exitFullscreenIfTarget(target: Element | null): Promise<boolean> {
+  if (typeof document === 'undefined' || !target) return false;
+  if (getFullscreenElement() !== target) return false;
+  try {
+    await exitCurrentFullscreen();
+    return true;
+  } catch (err) {
+    console.warn('JadwalIn Fullscreen exit error:', err);
+    return false;
+  }
 }
 
 export function isFullscreenSupported(): boolean {
@@ -24,15 +76,7 @@ export async function toggleFullscreen(): Promise<boolean> {
 
   try {
     if (isFullscreenActive()) {
-      if (document.exitFullscreen) {
-        await document.exitFullscreen();
-      } else if ((document as any).webkitExitFullscreen) {
-        await (document as any).webkitExitFullscreen();
-      } else if ((document as any).mozCancelFullScreen) {
-        await (document as any).mozCancelFullScreen();
-      } else if ((document as any).msExitFullscreen) {
-        await (document as any).msExitFullscreen();
-      }
+      await exitCurrentFullscreen();
       return false;
     } else {
       const docEl = document.documentElement;
